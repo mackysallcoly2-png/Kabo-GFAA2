@@ -1,5 +1,6 @@
 package com.example.kabogfaa
 
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -27,6 +28,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -133,26 +139,37 @@ fun FicheScreen(navController: NavController, modifier: Modifier = Modifier) {
             TextField(
                 value = discipline,
                 onValueChange = { discipline = it },
-                label = { Text("Discipline") },
+                label = { Text("Discipline (ex. : Mathématiques)") },
+                singleLine = true,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
             TextField(
                 value = classe,
                 onValueChange = { classe = it },
-                label = { Text("Classe") },
+                label = { Text("Classe (ex. : 4ème)") },
+                singleLine = true,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
             TextField(
                 value = theme,
                 onValueChange = { theme = it },
-                label = { Text("Thème") },
+                label = { Text("Thème (ex. : Pythagore)") },
+                singleLine = true,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
-            Button(onClick = {
-                if (discipline.isNotBlank() && classe.isNotBlank() && theme.isNotBlank()) {
-                    navController.navigate("displayFiche/$discipline/$classe/$theme")
+            val champsRemplis = discipline.isNotBlank() && classe.isNotBlank() && theme.isNotBlank()
+            Button(
+                enabled = champsRemplis,
+                onClick = {
+                    // Uri.encode évite le plantage de la navigation quand la saisie
+                    // contient "/", "?", "#", "%" ou des espaces (ex. "CM1/CM2").
+                    val route = "displayFiche/" +
+                        "${Uri.encode(discipline.trim())}/" +
+                        "${Uri.encode(classe.trim())}/" +
+                        Uri.encode(theme.trim())
+                    navController.navigate(route)
                 }
-            }) {
+            ) {
                 Text("Générer")
             }
         }
@@ -189,11 +206,24 @@ fun DisplayFicheScreen(
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState()) // Make content scrollable
         ) {
-            Text(text = ficheContent)
+            Text(text = rendreGras(ficheContent))
         }
     }
 }
 
+/**
+ * Convertit les segments **texte** en gras ; sans cela, Text affiche les astérisques.
+ */
+fun rendreGras(texte: String): AnnotatedString = buildAnnotatedString {
+    val morceaux = texte.split("**")
+    morceaux.forEachIndexed { index, morceau ->
+        if (index % 2 == 1) {
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(morceau) }
+        } else {
+            append(morceau)
+        }
+    }
+}
 
 @Preview(showBackground = true)
 @Composable
