@@ -155,3 +155,14 @@ describe('clés API', () => {
     expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe('AIzaPropre')
   })
 })
+
+describe('noms de variables des clés', () => {
+  it('préfère la valeur au bon format, quel que soit le nom', async () => {
+    const { cleDe, fournisseursDisponibles } = await import('../api/generer.ts')
+    const env = { GEMINI_API_KEY: 'mauvaise', kabo_gfaa2_gemini_key: 'AIzaBonne', ANTHROPIC_API_KEY: 'x', kabo_gfaa2_claude_key: 'sk-ant-bonne' }
+    expect(cleDe('gemini', env)).toBe('AIzaBonne')
+    expect(cleDe('claude', env)).toBe('sk-ant-bonne')
+    expect(cleDe('gemini', { kabo_gfaa2_gemini_key: 'AIzaSeule' })).toBe('AIzaSeule')
+    expect(fournisseursDisponibles({})).toEqual({ gemini: false, claude: false })
+  })
+})

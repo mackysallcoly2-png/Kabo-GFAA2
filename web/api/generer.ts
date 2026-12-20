@@ -5,6 +5,8 @@
  * Les clés API restent côté serveur (variables d'environnement Vercel) :
  *   GEMINI_API_KEY      clé Google AI Studio            (facultative si Claude est configuré)
  *   ANTHROPIC_API_KEY   clé console.anthropic.com       (facultative si Gemini est configuré)
+ *   Noms acceptés aussi : kabo_gfaa2_gemini_key / GOOGLE_API_KEY et kabo_gfaa2_claude_key / CLAUDE_API_KEY.
+ *   Si plusieurs sont définis, la valeur qui a la forme d'une vraie clé (AIza… / sk-ant-…) est retenue.
  *   GEMINI_MODEL        défaut : gemini-3.8-flash
  *   ANTHROPIC_MODEL     défaut : claude-sonnet-5-5
  *   KABO_CODE_ACCES     facultatif : code à saisir dans l'application pour pouvoir générer
@@ -287,14 +289,14 @@ async function genererAvecGemini(d: DemandeGeneration, env: Env) {
     url,
     {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': nettoyerCle(env.GEMINI_API_KEY) },
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': cleDe('gemini', env) },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: construireConsigne(d) }] }],
         generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA_GEMINI, temperature: 0.7 },
       }),
     },
     'Gemini',
-    conseilCle('gemini', nettoyerCle(env.GEMINI_API_KEY)),
+    conseilCle('gemini', cleDe('gemini', env)),
   )
   const candidats = corps.candidates as { content?: { parts?: { text?: string }[] }; finishReason?: string }[] | undefined
   const texte = candidats?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? ''
@@ -313,7 +315,7 @@ async function genererAvecClaude(d: DemandeGeneration, env: Env) {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'x-api-key': nettoyerCle(env.ANTHROPIC_API_KEY),
+        'x-api-key': cleDe('claude', env),
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
@@ -324,7 +326,7 @@ async function genererAvecClaude(d: DemandeGeneration, env: Env) {
       }),
     },
     'Claude',
-    conseilCle('claude', nettoyerCle(env.ANTHROPIC_API_KEY)),
+    conseilCle('claude', cleDe('claude', env)),
   )
   const blocs = corps.content as { type: string; text?: string }[] | undefined
   const texte = blocs?.filter((b) => b.type === 'text').map((b) => b.text ?? '').join('') ?? ''
@@ -359,8 +361,20 @@ export function conseilCle(fournisseur: Fournisseur, cle: string): string {
   return ' La clé a le bon format : elle a peut-être été révoquée, ou le compte n\'a pas de crédit/facturation actif.'
 }
 
+const NOMS_CLES: Record<Fournisseur, string[]> = {
+  gemini: ['GEMINI_API_KEY', 'kabo_gfaa2_gemini_key', 'KABO_GFAA2_GEMINI_KEY', 'GOOGLE_API_KEY'],
+  claude: ['ANTHROPIC_API_KEY', 'kabo_gfaa2_claude_key', 'KABO_GFAA2_CLAUDE_KEY', 'CLAUDE_API_KEY'],
+}
+const PREFIXES: Record<Fournisseur, string> = { gemini: 'AIza', claude: 'sk-ant-' }
+
+/** Clé à utiliser : la première au bon format parmi les noms acceptés, sinon la première définie. */
+export function cleDe(fournisseur: Fournisseur, env: Env): string {
+  const valeurs = NOMS_CLES[fournisseur].map((n) => nettoyerCle(env[n])).filter(Boolean)
+  return valeurs.find((v) => v.startsWith(PREFIXES[fournisseur])) ?? valeurs[0] ?? ''
+}
+
 export function fournisseursDisponibles(env: Env) {
-  return { gemini: !!nettoyerCle(env.GEMINI_API_KEY), claude: !!nettoyerCle(env.ANTHROPIC_API_KEY) }
+  return { gemini: !!cleDe('gemini', env), claude: !!cleDe('claude', env) }
 }
 
 /* ------------------------------------------------------------------ */
