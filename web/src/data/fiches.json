@@ -232,7 +232,7 @@
   {
     "id": "ci-ddm-parties-du-corps",
     "enTete": {
-      "discipline": "Découverte du monde",
+      "discipline": "Initiation scientifique et technologique",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Découverte du milieu",
       "activite": "Les parties du corps",
@@ -283,7 +283,7 @@
   {
     "id": "ci-eps-jeu-epervier",
     "enTete": {
-      "discipline": "Éducation Physique et Sportive",
+      "discipline": "Éducation physique et sportive",
       "domaine": "Éducation Physique, Sportive et Artistique (EPSA)",
       "sousDomaine": "Jeux traditionnels",
       "activite": "Jeu de poursuite : l'épervier et les poussins",
@@ -487,7 +487,7 @@
   {
     "id": "cp-ddm-hygiene-des-mains",
     "enTete": {
-      "discipline": "Découverte du monde",
+      "discipline": "Vivre dans son milieu",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Éducation à la santé",
       "activite": "Le lavage des mains",
@@ -742,7 +742,7 @@
   {
     "id": "ce1-ist-besoins-des-plantes",
     "enTete": {
-      "discipline": "Initiation Scientifique et Technologique (IST)",
+      "discipline": "Initiation scientifique et technologique",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Sciences de la vie",
       "activite": "Les besoins des plantes",
@@ -793,7 +793,7 @@
   {
     "id": "ce1-eps-course-de-relais",
     "enTete": {
-      "discipline": "Éducation Physique et Sportive",
+      "discipline": "Éducation physique et sportive",
       "domaine": "Éducation Physique, Sportive et Artistique (EPSA)",
       "sousDomaine": "Activités athlétiques",
       "activite": "La course de relais",
@@ -844,7 +844,7 @@
   {
     "id": "ce1-vivre-ensemble-politesse",
     "enTete": {
-      "discipline": "Vivre ensemble / Éducation civique",
+      "discipline": "Vivre ensemble",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Éducation civique",
       "activite": "La politesse à l'école et à la maison",
@@ -1048,7 +1048,7 @@
   {
     "id": "ce2-edd-gestion-des-ordures",
     "enTete": {
-      "discipline": "Vivre ensemble / Éducation civique",
+      "discipline": "Vivre dans son milieu",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Éducation au développement durable (EDD)",
       "activite": "La gestion des ordures à l'école",
@@ -1252,7 +1252,7 @@
   {
     "id": "cm1-ist-paludisme",
     "enTete": {
-      "discipline": "Initiation Scientifique et Technologique (IST)",
+      "discipline": "Initiation scientifique et technologique",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Éducation à la santé",
       "activite": "Le paludisme : transmission et prévention",
@@ -1558,7 +1558,7 @@
   {
     "id": "cm2-ist-circuit-electrique",
     "enTete": {
-      "discipline": "Initiation Scientifique et Technologique (IST)",
+      "discipline": "Initiation scientifique et technologique",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Sciences physiques",
       "activite": "Le circuit électrique simple",
@@ -1609,7 +1609,7 @@
   {
     "id": "cm2-civique-symboles-republique",
     "enTete": {
-      "discipline": "Vivre ensemble / Éducation civique",
+      "discipline": "Vivre ensemble",
       "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
       "sousDomaine": "Éducation à la citoyenneté",
       "activite": "Les symboles de la République du Sénégal",

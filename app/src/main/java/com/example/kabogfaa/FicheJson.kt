@@ -52,6 +52,16 @@ object FicheJson {
                 prolongement = sf.texte("prolongement"),
                 bilan = sf.texte("bilan")
             ),
+            situationDepart = o.texteOuNull("situationDepart"),
+            synthese = o.texteOuNull("synthese"),
+            exercices = (o.optJSONArray("exercices") ?: JSONArray()).let { t ->
+                (0 until t.length()).mapNotNull { i ->
+                    t.optJSONObject(i)?.let { Exercice(it.texte("enonce"), it.texte("corrige")) }
+                }.filter { it.enonce.isNotEmpty() }
+            },
+            vocabulaire = (o.optJSONArray("vocabulaire") ?: JSONArray()).let { t ->
+                (0 until t.length()).map { t.optString(it, "").trim() }.filter { it.isNotEmpty() }
+            },
             id = o.texteOuNull("id"),
             source = o.texte("source", "base").ifEmpty { "base" },
             generePar = o.texteOuNull("generePar"),
@@ -62,6 +72,16 @@ object FicheJson {
     /** Lit une liste de fiches ; les entrées illisibles ou incomplètes sont ignorées. */
     fun lireListe(json: String): List<FichePedagogique> {
         val tableau = try { JSONArray(json) } catch (e: Exception) { return emptyList() }
+        return lireTableau(tableau)
+    }
+
+    /** Lit le référentiel CEB : { "version": "…", "fiches": [ … ] }. */
+    fun lireReferentiel(json: String): List<FichePedagogique> {
+        val o = try { JSONObject(json) } catch (e: Exception) { return emptyList() }
+        return lireTableau(o.optJSONArray("fiches") ?: JSONArray())
+    }
+
+    private fun lireTableau(tableau: JSONArray): List<FichePedagogique> {
         return (0 until tableau.length()).mapNotNull { i ->
             tableau.optJSONObject(i)?.let { runCatching { lireFiche(it) }.getOrNull() }
         }.filter { it.enTete.discipline.isNotEmpty() && it.elements.objectifApprentissage.isNotEmpty() }
@@ -98,6 +118,12 @@ object FicheJson {
                 put(JSONObject().put("nom", p.nom).put("duree", p.duree).put("description", p.description))
             }
         })
+        f.situationDepart?.let { put("situationDepart", it) }
+        f.synthese?.let { put("synthese", it) }
+        if (f.exercices.isNotEmpty()) put("exercices", JSONArray().apply {
+            f.exercices.forEach { put(JSONObject().put("enonce", it.enonce).put("corrige", it.corrige)) }
+        })
+        if (f.vocabulaire.isNotEmpty()) put("vocabulaire", JSONArray().apply { f.vocabulaire.forEach { put(it) } })
         put("sectionsFinales", JSONObject().apply {
             put("remediation", f.sectionsFinales.remediation)
             put("prolongement", f.sectionsFinales.prolongement)

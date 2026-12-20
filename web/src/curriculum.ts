@@ -19,67 +19,66 @@ export const DUREE_PAR_DEFAUT: Record<Niveau, string> = {
   CM1: '45 minutes', CM2: '45 minutes',
 }
 
-export type Langue = 'fr' | 'ar' | 'en'
+/** fr, ar (de droite à gauche), en, et langues nationales MOHEBS : wo (wolof), ff (pulaar), srr (seereer). */
+export type Langue = 'fr' | 'ar' | 'en' | 'wo' | 'ff' | 'srr'
 
 export interface DisciplineCEB {
   nom: string
   domaine: string
   sousDomaines: string[]
-  langue: Langue
+  /** Langue de rédaction demandée à l'IA. */
+  langue: 'fr' | 'ar' | 'en'
   /** Niveaux où la discipline est enseignée. */
   niveaux: readonly Niveau[]
 }
 
 const TOUS = NIVEAUX
 const CE_CM: readonly Niveau[] = ['CE1', 'CE2', 'CM1', 'CM2']
+const LC = 'Langue et Communication'
+const ESVS = 'Éducation à la Science et à la Vie Sociale (ESVS)'
+const EPSA = 'Éducation Physique, Sportive et Artistique (EPSA)'
 
+/** Disciplines et sous-domaines alignés sur le référentiel des guides CEB (2026) et MOHEBS. */
 export const DISCIPLINES: DisciplineCEB[] = [
   {
-    nom: 'Français', domaine: 'Langue et Communication', langue: 'fr', niveaux: TOUS,
-    sousDomaines: ['Communication orale', 'Lecture', 'Production d\'écrits', 'Grammaire', 'Conjugaison', 'Orthographe', 'Vocabulaire', 'Écriture'],
+    nom: 'Français', domaine: LC, langue: 'fr', niveaux: TOUS,
+    sousDomaines: ['Langage', 'Expression orale', 'Lecture', 'Production d\'écrits', 'Récitation', 'Grammaire', 'Conjugaison', 'Orthographe', 'Vocabulaire'],
+  },
+  {
+    nom: 'Langues nationales', domaine: LC, langue: 'fr', niveaux: TOUS,
+    sousDomaines: ['Wolof', 'Pulaar', 'Seereer'],
   },
   {
     nom: 'Mathématiques', domaine: 'Mathématiques', langue: 'fr', niveaux: TOUS,
     sousDomaines: ['Activités numériques', 'Activités géométriques', 'Activités de mesure', 'Résolution de problèmes'],
   },
+  { nom: 'Histoire', domaine: ESVS, langue: 'fr', niveaux: TOUS, sousDomaines: ['Histoire du Sénégal', 'Histoire de l\'Afrique'] },
+  { nom: 'Géographie', domaine: ESVS, langue: 'fr', niveaux: TOUS, sousDomaines: ['Géographie du Sénégal', 'Géographie de l\'Afrique'] },
   {
-    nom: 'Découverte du monde', domaine: 'Éducation à la Science et à la Vie Sociale (ESVS)', langue: 'fr', niveaux: ['CI', 'CP'],
-    sousDomaines: ['Découverte du milieu', 'Éducation à la santé', 'Vivre ensemble'],
-  },
-  {
-    nom: 'Histoire', domaine: 'Éducation à la Science et à la Vie Sociale (ESVS)', langue: 'fr', niveaux: CE_CM,
-    sousDomaines: ['Histoire du Sénégal', 'Histoire de l\'Afrique'],
-  },
-  {
-    nom: 'Géographie', domaine: 'Éducation à la Science et à la Vie Sociale (ESVS)', langue: 'fr', niveaux: CE_CM,
-    sousDomaines: ['Géographie du Sénégal', 'Géographie de l\'Afrique'],
-  },
-  {
-    nom: 'Initiation Scientifique et Technologique (IST)', domaine: 'Éducation à la Science et à la Vie Sociale (ESVS)', langue: 'fr', niveaux: CE_CM,
+    nom: 'Initiation scientifique et technologique', domaine: ESVS, langue: 'fr', niveaux: TOUS,
     sousDomaines: ['Sciences de la vie', 'Sciences physiques', 'Technologie', 'Éducation à la santé'],
   },
   {
-    nom: 'Vivre ensemble / Éducation civique', domaine: 'Éducation à la Science et à la Vie Sociale (ESVS)', langue: 'fr', niveaux: CE_CM,
-    sousDomaines: ['Éducation civique', 'Éducation au développement durable (EDD)', 'Éducation à la citoyenneté'],
+    nom: 'Vivre dans son milieu', domaine: ESVS, langue: 'fr', niveaux: TOUS,
+    sousDomaines: ['Environnement', 'Éducation au développement durable (EDD)', 'Hygiène et santé'],
   },
   {
-    nom: 'Éducation Physique et Sportive', domaine: 'Éducation Physique, Sportive et Artistique (EPSA)', langue: 'fr', niveaux: TOUS,
+    nom: 'Vivre ensemble', domaine: ESVS, langue: 'fr', niveaux: TOUS,
+    sousDomaines: ['Éducation civique', 'Éducation à la citoyenneté', 'Règles de vie'],
+  },
+  {
+    nom: 'Éducation physique et sportive', domaine: EPSA, langue: 'fr', niveaux: TOUS,
     sousDomaines: ['Activités athlétiques', 'Jeux collectifs', 'Gymnastique', 'Jeux traditionnels'],
   },
+  { nom: 'Arts plastiques', domaine: EPSA, langue: 'fr', niveaux: TOUS, sousDomaines: ['Dessin', 'Peinture', 'Modelage', 'Collage'] },
+  { nom: 'Arts scéniques', domaine: EPSA, langue: 'fr', niveaux: TOUS, sousDomaines: ['Théâtre', 'Danse', 'Conte'] },
+  { nom: 'Éducation musicale', domaine: EPSA, langue: 'fr', niveaux: TOUS, sousDomaines: ['Chant', 'Écoute musicale', 'Rythme'] },
   {
-    nom: 'Arts plastiques', domaine: 'Éducation Physique, Sportive et Artistique (EPSA)', langue: 'fr', niveaux: TOUS,
-    sousDomaines: ['Dessin', 'Peinture', 'Modelage', 'Collage'],
-  },
-  {
-    nom: 'Éducation musicale', domaine: 'Éducation Physique, Sportive et Artistique (EPSA)', langue: 'fr', niveaux: TOUS,
-    sousDomaines: ['Chant', 'Écoute musicale', 'Rythme'],
-  },
-  {
-    nom: 'Arabe', domaine: 'Langue et Communication', langue: 'ar', niveaux: TOUS,
+    nom: 'Arabe', domaine: LC, langue: 'ar', niveaux: TOUS,
     sousDomaines: ['التعبير الشفهي', 'القراءة', 'الكتابة', 'القواعد', 'التربية الإسلامية'],
   },
   {
-    nom: 'Anglais', domaine: 'Langue et Communication', langue: 'en', niveaux: CE_CM,
+    nom: 'Anglais', domaine: LC, langue: 'en', niveaux: CE_CM,
     sousDomaines: ['Oral communication', 'Reading', 'Writing', 'Vocabulary'],
   },
 ]

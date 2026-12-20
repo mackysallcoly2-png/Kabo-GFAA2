@@ -1,6 +1,8 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { rechercherFiches, titreFiche, trierFiches, type FichePedagogique } from '../fiches'
 
+const PAGE = 50
+
 export function CarteFiche({ fiche, onOuvrir }: { fiche: FichePedagogique; onOuvrir: (f: FichePedagogique) => void }) {
   return (
     <button className="carte" onClick={() => onOuvrir(fiche)}>
@@ -32,11 +34,24 @@ export function ListeFiches({ titre, fiches, onOuvrir, vide, entete }: Props) {
   const [classe, setClasse] = useState('')
   const [discipline, setDiscipline] = useState('')
   const [theme, setTheme] = useState('')
+  const [nombre, setNombre] = useState(PAGE)
+  const [sousDomaine, setSousDomaine] = useState('')
 
   const classes = useMemo(() => [...new Set(trierFiches(fiches).map((f) => f.enTete.classe))], [fiches])
   const disciplines = useMemo(() => [...new Set(fiches.map((f) => f.enTete.discipline))].sort((a, b) => a.localeCompare(b, 'fr')), [fiches])
-  const resultats = trierFiches(rechercherFiches(discipline, classe, theme, fiches))
-  const filtre = !!(classe || discipline || theme)
+  const sousDomaines = useMemo(
+    () => (discipline ? [...new Set(fiches.filter((f) => f.enTete.discipline === discipline).map((f) => f.enTete.sousDomaine ?? '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr')) : []),
+    [fiches, discipline],
+  )
+  const resultats = useMemo(
+    () => trierFiches(rechercherFiches(discipline, classe, theme, fiches).filter((f) => !sousDomaine || f.enTete.sousDomaine === sousDomaine)),
+    [discipline, classe, theme, fiches, sousDomaine],
+  )
+  const filtre = !!(classe || discipline || theme || sousDomaine)
+  const changer = (fn: () => void) => {
+    fn()
+    setNombre(PAGE)
+  }
 
   return (
     <>
@@ -47,26 +62,35 @@ export function ListeFiches({ titre, fiches, onOuvrir, vide, entete }: Props) {
           <div className="champs trois">
             <label>
               Classe
-              <select value={classe} onChange={(ev) => setClasse(ev.target.value)}>
+              <select value={classe} onChange={(ev) => changer(() => setClasse(ev.target.value))}>
                 <option value="">Toutes</option>
                 {classes.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
             <label>
               Discipline
-              <select value={discipline} onChange={(ev) => setDiscipline(ev.target.value)}>
+              <select value={discipline} onChange={(ev) => changer(() => { setDiscipline(ev.target.value); setSousDomaine('') })}>
                 <option value="">Toutes</option>
                 {disciplines.map((d) => <option key={d} value={d}>{d}</option>)}
               </select>
             </label>
             <label>
               Mot du thème
-              <input dir="auto" value={theme} onChange={(ev) => setTheme(ev.target.value)} placeholder="ex. : fractions, son, paludisme" />
+              <input dir="auto" value={theme} onChange={(ev) => changer(() => setTheme(ev.target.value))} placeholder="ex. : fractions, son, paludisme" />
             </label>
+            {sousDomaines.length > 1 && (
+              <label>
+                Sous-domaine
+                <select value={sousDomaine} onChange={(ev) => changer(() => setSousDomaine(ev.target.value))}>
+                  <option value="">Tous</option>
+                  {sousDomaines.map((d) => <option key={d} value={d}>{d}</option>)}
+                </select>
+              </label>
+            )}
           </div>
         )}
         {filtre && (
-          <button type="button" className="lien" onClick={() => { setClasse(''); setDiscipline(''); setTheme('') }}>
+          <button type="button" className="lien" onClick={() => changer(() => { setClasse(''); setDiscipline(''); setTheme(''); setSousDomaine('') })}>
             Effacer les critères
           </button>
         )}
@@ -84,10 +108,17 @@ export function ListeFiches({ titre, fiches, onOuvrir, vide, entete }: Props) {
             </h2>
             {resultats.length === 0 && <p className="vide">Aucune fiche ne correspond à ces critères. Essayez un autre mot ou effacez un critère.</p>}
             <ul className="cartes">
-              {resultats.map((f) => (
+              {resultats.slice(0, nombre).map((f) => (
                 <li key={f.id}><CarteFiche fiche={f} onOuvrir={onOuvrir} /></li>
               ))}
             </ul>
+            {resultats.length > nombre && (
+              <div className="actions bas">
+                <button type="button" className="secondaire" onClick={() => setNombre((n) => n + PAGE)}>
+                  Afficher {Math.min(PAGE, resultats.length - nombre)} fiches de plus ({resultats.length - nombre} restantes)
+                </button>
+              </div>
+            )}
           </>
         )}
       </section>

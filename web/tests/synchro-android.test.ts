@@ -10,4 +10,9 @@ describe('synchronisation web / Android', () => {
     // (ou lancez : python3 scripts/fiches_ceb.py).
     expect(lire('../../app/src/main/assets/fiches.json')).toBe(lire('../src/data/fiches.json'))
   })
+
+  it('utilise exactement le même référentiel CEB', () => {
+    // Régénéré par : python3 scripts/referentiel_ceb.py <KABO_FICHES_local_CEB_MOHEBS.html>
+    expect(lire('../../app/src/main/assets/referentiel-ceb.json')).toBe(lire('../public/data/referentiel-ceb.json'))
+  })
 })

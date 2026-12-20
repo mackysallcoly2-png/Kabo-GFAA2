@@ -32,6 +32,8 @@ export function FicheEditeur({ initiale, onEnregistrer, onAnnuler, erreur }: Pro
   const majFinales = (cle: keyof SectionsFinales, v: string) => setF((x) => ({ ...x, sectionsFinales: { ...x.sectionsFinales, [cle]: v } }))
   const majPhase = (i: number, cle: 'nom' | 'duree' | 'description', v: string) =>
     setF((x) => ({ ...x, deroulement: x.deroulement.map((p, j) => (j === i ? { ...p, [cle]: v } : p)) }))
+  const majExercice = (i: number, cle: 'enonce' | 'corrige', v: string) =>
+    setF((x) => ({ ...x, exercices: (x.exercices ?? []).map((e, j) => (j === i ? { ...e, [cle]: v } : e)) }))
   const deplacer = (i: number, sens: -1 | 1) =>
     setF((x) => {
       const d = [...x.deroulement]
@@ -47,7 +49,11 @@ export function FicheEditeur({ initiale, onEnregistrer, onAnnuler, erreur }: Pro
       setManque(true)
       return
     }
-    onEnregistrer({ ...f, deroulement: f.deroulement.filter((p) => p.nom.trim() || p.description.trim()) })
+    onEnregistrer({
+      ...f,
+      deroulement: f.deroulement.filter((p) => p.nom.trim() || p.description.trim()),
+      exercices: (f.exercices ?? []).filter((e) => e.enonce.trim()),
+    })
   }
 
   return (
@@ -77,6 +83,9 @@ export function FicheEditeur({ initiale, onEnregistrer, onAnnuler, erreur }: Pro
               <option value="fr">Français</option>
               <option value="ar">Arabe (de droite à gauche)</option>
               <option value="en">Anglais</option>
+              <option value="wo">Wolof</option>
+              <option value="ff">Pulaar</option>
+              <option value="srr">Seereer</option>
             </select>
           </label>
           {ENTETE.map(([cle, label]) => (
@@ -98,6 +107,11 @@ export function FicheEditeur({ initiale, onEnregistrer, onAnnuler, erreur }: Pro
             </label>
           ))}
         </div>
+      </section>
+
+      <section>
+        <h3>Situation de départ</h3>
+        <textarea dir={dir} rows={3} value={f.situationDepart ?? ''} onChange={(ev) => setF((x) => ({ ...x, situationDepart: ev.target.value }))} aria-label="Situation de départ" />
       </section>
 
       <section>
@@ -134,6 +148,30 @@ export function FicheEditeur({ initiale, onEnregistrer, onAnnuler, erreur }: Pro
           onClick={() => setF((x) => ({ ...x, deroulement: [...x.deroulement, { nom: '', duree: '', description: '**Enseignant** : \n**Élèves** : ' }] }))}
         >
           + Ajouter une phase
+        </button>
+      </section>
+
+      <section>
+        <h3>Synthèse / trace écrite</h3>
+        <textarea dir={dir} rows={3} value={f.synthese ?? ''} onChange={(ev) => setF((x) => ({ ...x, synthese: ev.target.value }))} aria-label="Synthèse" />
+      </section>
+
+      <section>
+        <h3>Exercices d'évaluation</h3>
+        {(f.exercices ?? []).map((ex, i) => (
+          <fieldset key={i} className="phase-edition">
+            <legend>Exercice {i + 1}</legend>
+            <div className="champs une-colonne">
+              <label>Énoncé<textarea dir={dir} rows={2} value={ex.enonce} onChange={(ev) => majExercice(i, 'enonce', ev.target.value)} /></label>
+              <label>Corrigé<textarea dir={dir} rows={2} value={ex.corrige ?? ''} onChange={(ev) => majExercice(i, 'corrige', ev.target.value)} /></label>
+            </div>
+            <div className="boutons-phase">
+              <button type="button" className="secondaire petit" onClick={() => setF((x) => ({ ...x, exercices: (x.exercices ?? []).filter((_, j) => j !== i) }))}>Retirer</button>
+            </div>
+          </fieldset>
+        ))}
+        <button type="button" className="secondaire" onClick={() => setF((x) => ({ ...x, exercices: [...(x.exercices ?? []), { enonce: '', corrige: '' }] }))}>
+          + Ajouter un exercice
         </button>
       </section>
 

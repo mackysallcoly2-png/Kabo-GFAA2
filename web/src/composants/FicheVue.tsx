@@ -26,6 +26,7 @@ interface Props {
 export function FicheVue({ fiche, onRetour, onModifier, onSupprimer, message }: Props) {
   const [copie, setCopie] = useState<'ok' | 'echec' | null>(null)
   const [confirmer, setConfirmer] = useState(false)
+  const [corriges, setCorriges] = useState(false)
   const { enTete: e, elements: el, deroulement, sectionsFinales: sf } = fiche
   const dir = directionFiche(fiche)
 
@@ -101,6 +102,20 @@ export function FicheVue({ fiche, onRetour, onModifier, onSupprimer, message }: 
           </ol>
         </section>
 
+        {fiche.vocabulaire && fiche.vocabulaire.length > 0 && (
+          <section>
+            <h3>Vocabulaire</h3>
+            <p className="vocabulaire">{fiche.vocabulaire.map((v) => <span key={v} className="etiquette claire" dir="auto">{v}</span>)}</p>
+          </section>
+        )}
+
+        {fiche.situationDepart && (
+          <section>
+            <h3>Situation de départ</h3>
+            <div className="encadre"><TexteRiche texte={fiche.situationDepart} /></div>
+          </section>
+        )}
+
         <section>
           <h3>Déroulement</h3>
           <div className="table-defilante">
@@ -121,12 +136,38 @@ export function FicheVue({ fiche, onRetour, onModifier, onSupprimer, message }: 
           </div>
         </section>
 
+        {fiche.synthese && (
+          <section>
+            <h3>Synthèse / trace écrite</h3>
+            <div className="encadre synthese"><TexteRiche texte={fiche.synthese} /></div>
+          </section>
+        )}
+
+        {fiche.exercices && fiche.exercices.length > 0 && (
+          <section>
+            <div className="titre-section">
+              <h3>Exercices d'évaluation</h3>
+              <button className="lien no-print" onClick={() => setCorriges((c) => !c)}>
+                {corriges ? 'Masquer les corrigés' : 'Afficher les corrigés'}
+              </button>
+            </div>
+            <ol className="exercices">
+              {fiche.exercices.map((ex, i) => (
+                <li key={i}>
+                  <TexteRiche texte={ex.enonce} />
+                  {corriges && ex.corrige && <div className="corrige"><strong>Corrigé :</strong> <TexteRiche texte={ex.corrige} /></div>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         <section>
           <h3>Sections finales</h3>
           <ul className="finales">
             <li><strong><bdi>Remédiation :</bdi></strong> <bdi>{sf.remediation}</bdi></li>
             <li><strong><bdi>Prolongement/Devoir :</bdi></strong> <bdi>{sf.prolongement}</bdi></li>
-            <li><strong><bdi>Bilan/Observations :</bdi></strong> <bdi>{sf.bilan}</bdi></li>
+            <li><strong><bdi>Bilan/Observations :</bdi></strong> <TexteRiche texte={sf.bilan} /></li>
           </ul>
         </section>
       </div>

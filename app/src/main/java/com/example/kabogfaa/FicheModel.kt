@@ -43,7 +43,13 @@ data class SectionsFinales(
     val bilan: String
 )
 
-// 5. STRUCTURE COMPLÈTE DE LA FICHE PÉDAGOGIQUE
+// 5. EXERCICE D'ÉVALUATION AVEC SON CORRIGÉ
+data class Exercice(
+    val enonce: String,
+    val corrige: String = ""
+)
+
+// 6. STRUCTURE COMPLÈTE DE LA FICHE PÉDAGOGIQUE
 data class FichePedagogique(
     val enTete: EnTete,
     val elements: ElementsPedagogiques,
@@ -56,7 +62,13 @@ data class FichePedagogique(
     /** Fournisseur d'IA ayant produit la fiche, le cas échéant. */
     val generePar: String? = null,
     /** Date ISO de création (fiches enregistrées). */
-    val creeLe: String? = null
+    val creeLe: String? = null,
+    /** Situation de départ / situation significative. */
+    val situationDepart: String? = null,
+    /** Synthèse / trace écrite. */
+    val synthese: String? = null,
+    val exercices: List<Exercice> = emptyList(),
+    val vocabulaire: List<String> = emptyList()
 ) {
     val titre: String get() = enTete.activite?.takeIf { it.isNotBlank() } ?: elements.objectifApprentissage
     val estArabe: Boolean get() = enTete.langue == "ar"

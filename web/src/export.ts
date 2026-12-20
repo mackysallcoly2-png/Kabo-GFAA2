@@ -80,11 +80,18 @@ ${ligne('Matériel', el.materiel)}
 ${ligne('Documentation', el.documentation)}
 </table>
 
+${f.vocabulaire?.length ? `<h2>Vocabulaire</h2><p dir="${dir}">${echapper(f.vocabulaire.join(' · '))}</p>` : ''}
+${f.situationDepart ? `<h2>Situation de départ</h2><p dir="${dir}">${enrichir(f.situationDepart)}</p>` : ''}
+
 <h2>Déroulement</h2>
 <table class="contenu" dir="${dir}">
 <tr><th style="width:22%">Phase</th><th style="width:10%">Durée</th><th>Activités : enseignant / élèves</th></tr>
 ${deroulement.map((p) => `<tr><td><b>${echapper(p.nom)}</b></td><td>${echapper(p.duree)}</td><td>${enrichir(p.description)}</td></tr>`).join('\n')}
 </table>
+
+${f.synthese ? `<h2>Synthèse / trace écrite</h2><p dir="${dir}">${enrichir(f.synthese)}</p>` : ''}
+${f.exercices?.length ? `<h2>Exercices d'évaluation</h2><ol dir="${dir}">${f.exercices.map((x) => `<li>${enrichir(x.enonce)}</li>`).join('')}</ol>
+<h2>Corrigés</h2><ol dir="${dir}">${f.exercices.map((x) => `<li>${enrichir(x.corrige ?? '')}</li>`).join('')}</ol>` : ''}
 
 <h2>Sections finales</h2>
 <table class="contenu" dir="${dir}">

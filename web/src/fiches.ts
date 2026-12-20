@@ -42,6 +42,11 @@ export interface SectionsFinales {
   bilan: string
 }
 
+export interface Exercice {
+  enonce: string
+  corrige?: string
+}
+
 export type SourceFiche = 'base' | 'ia' | 'perso'
 
 export interface FichePedagogique {
@@ -54,7 +59,15 @@ export interface FichePedagogique {
   generePar?: string
   enTete: EnTete
   elements: ElementsPedagogiques
+  /** Situation de départ / situation significative (facultatif). */
+  situationDepart?: string
   deroulement: PhaseDeroulement[]
+  /** Synthèse / trace écrite (facultatif). */
+  synthese?: string
+  /** Exercices d'évaluation avec leurs corrigés (facultatif). */
+  exercices?: Exercice[]
+  /** Mots clés de la séance (facultatif). */
+  vocabulaire?: string[]
   sectionsFinales: SectionsFinales
 }
 
@@ -82,9 +95,12 @@ const aliasDisciplines: Record<string, string> = {
   english: 'anglais',
   arabic: 'arabe',
   eps: 'education physique et sportive',
-  ist: 'initiation scientifique et technologique (ist)',
-  'sciences': 'initiation scientifique et technologique (ist)',
-  ddm: 'decouverte du monde',
+  ist: 'initiation scientifique et technologique',
+  sciences: 'initiation scientifique et technologique',
+  ln: 'langues nationales',
+  wolof: 'langues nationales',
+  pulaar: 'langues nationales',
+  seereer: 'langues nationales',
 }
 
 export function normaliserDiscipline(discipline: string): string {
@@ -173,8 +189,17 @@ export function ficheEnTexte(f: FichePedagogique): string {
   if (f.elements.contenus) l.push(`   Contenus : ${f.elements.contenus}`)
   l.push(`5. Prérequis : ${f.elements.prerequis}`)
   l.push(`6. Moyens — Matériel : ${f.elements.materiel} ; Documentation : ${f.elements.documentation}`, '')
+  if (f.vocabulaire?.length) l.push(`Vocabulaire : ${f.vocabulaire.join(', ')}`, '')
+  if (f.situationDepart) l.push('SITUATION DE DÉPART', net(f.situationDepart), '')
   l.push('DÉROULEMENT')
   f.deroulement.forEach((p, i) => l.push('', `Phase ${i + 1} – ${p.nom} (${p.duree})`, net(p.description)))
+  if (f.synthese) l.push('', 'SYNTHÈSE / TRACE ÉCRITE', net(f.synthese))
+  if (f.exercices?.length) {
+    l.push('', 'EXERCICES')
+    f.exercices.forEach((e, i) => l.push(`${i + 1}. ${net(e.enonce)}`))
+    l.push('', 'CORRIGÉS')
+    f.exercices.forEach((e, i) => e.corrige && l.push(`${i + 1}. ${net(e.corrige)}`))
+  }
   l.push('', 'SECTIONS FINALES')
   l.push(`Remédiation : ${f.sectionsFinales.remediation}`)
   l.push(`Prolongement/Devoir : ${f.sectionsFinales.prolongement}`)

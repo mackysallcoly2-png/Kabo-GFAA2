@@ -99,7 +99,7 @@ FICHES = [
           "Compter à la maison 5 objets de même sorte (cuillères, chaussures) et les montrer le lendemain.",
           "Nombre d'élèves qui écrivent 5 correctement / constituent une collection de 5 sans erreur."),
 
-    fiche("ci-ddm-parties-du-corps", "Découverte du monde", ESVS, "Découverte du milieu", "Les parties du corps", "CI", "30 minutes", "Semaine N°5",
+    fiche("ci-ddm-parties-du-corps", "Initiation scientifique et technologique", ESVS, "Découverte du milieu", "Les parties du corps", "CI", "30 minutes", "Semaine N°5",
           "Adopter des comportements favorables à sa santé et à celle des autres.",
           "Identifier les parties de son corps et leurs fonctions.",
           "Connaître les principales parties du corps humain.",
@@ -126,7 +126,7 @@ FICHES = [
           "Dessiner un bonhomme à la maison avec toutes les parties du corps vues en classe.",
           "Liste des élèves qui ne nomment pas encore au moins six parties du corps."),
 
-    fiche("ci-eps-jeu-epervier", "Éducation Physique et Sportive", EPSA, "Jeux traditionnels", "Jeu de poursuite : l'épervier et les poussins", "CI", "30 minutes", "Semaine N°6",
+    fiche("ci-eps-jeu-epervier", "Éducation physique et sportive", EPSA, "Jeux traditionnels", "Jeu de poursuite : l'épervier et les poussins", "CI", "30 minutes", "Semaine N°6",
           "Réaliser des actions motrices variées en respectant des règles de sécurité et de jeu.",
           "Courir, esquiver et respecter une règle simple de jeu.",
           "Développer la vitesse de course et l'esquive.",
@@ -236,7 +236,7 @@ FICHES = [
           "Résoudre deux additions à la maison et inventer un petit problème avec le marché.",
           "Taux de réussite aux trois additions ; erreurs de position relevées."),
 
-    fiche("cp-ddm-hygiene-des-mains", "Découverte du monde", ESVS, "Éducation à la santé", "Le lavage des mains", "CP", "30 minutes", "Semaine N°9",
+    fiche("cp-ddm-hygiene-des-mains", "Vivre dans son milieu", ESVS, "Éducation à la santé", "Le lavage des mains", "CP", "30 minutes", "Semaine N°9",
           "Adopter des comportements favorables à sa santé et à celle des autres.",
           "Pratiquer les règles d'hygiène corporelle.",
           "Savoir quand et comment se laver les mains.",
@@ -372,7 +372,7 @@ FICHES = [
           "Trois soustractions avec retenue et un problème sur les achats au marché.",
           "Repérer les élèves qui soustraient le petit chiffre du grand (erreur classique)."),
 
-    fiche("ce1-ist-besoins-des-plantes", "Initiation Scientifique et Technologique (IST)", ESVS, "Sciences de la vie", "Les besoins des plantes", "CE1", "40 minutes", "Semaine N°10",
+    fiche("ce1-ist-besoins-des-plantes", "Initiation scientifique et technologique", ESVS, "Sciences de la vie", "Les besoins des plantes", "CE1", "40 minutes", "Semaine N°10",
           "Adopter une démarche scientifique pour comprendre son environnement.",
           "Identifier les conditions de vie des êtres vivants.",
           "Découvrir les besoins des plantes vertes.",
@@ -399,7 +399,7 @@ FICHES = [
           "Semer des graines de haricot à la maison et observer leur levée pendant une semaine.",
           "Les élèves distinguent-ils hypothèse et observation ? Nombre de besoins cités."),
 
-    fiche("ce1-eps-course-de-relais", "Éducation Physique et Sportive", EPSA, "Activités athlétiques", "La course de relais", "CE1", "40 minutes", "Semaine N°11",
+    fiche("ce1-eps-course-de-relais", "Éducation physique et sportive", EPSA, "Activités athlétiques", "La course de relais", "CE1", "40 minutes", "Semaine N°11",
           "Réaliser des actions motrices variées en respectant des règles de sécurité et de jeu.",
           "Coordonner ses actions avec celles de ses partenaires.",
           "Transmettre le témoin en course de relais.",
@@ -426,7 +426,7 @@ FICHES = [
           "Organiser un relais avec ses camarades du quartier.",
           "Qualité de la transmission ; respect de la zone ; esprit d'équipe."),
 
-    fiche("ce1-vivre-ensemble-politesse", "Vivre ensemble / Éducation civique", ESVS, "Éducation civique", "La politesse à l'école et à la maison", "CE1", "40 minutes", "Semaine N°3",
+    fiche("ce1-vivre-ensemble-politesse", "Vivre ensemble", ESVS, "Éducation civique", "La politesse à l'école et à la maison", "CE1", "40 minutes", "Semaine N°3",
           "Adopter des comportements civiques et citoyens dans son milieu de vie.",
           "Respecter les règles de vie en communauté.",
           "Pratiquer les règles de politesse.",
@@ -535,7 +535,7 @@ FICHES = [
           "Repérer à la maison où se lève le soleil et dessiner le plan de sa chambre avec les points cardinaux.",
           "Placement correct des 4 points cardinaux ; localisation des villes."),
 
-    fiche("ce2-edd-gestion-des-ordures", "Vivre ensemble / Éducation civique", ESVS, "Éducation au développement durable (EDD)", "La gestion des ordures à l'école", "CE2", "40 minutes", "Semaine N°18",
+    fiche("ce2-edd-gestion-des-ordures", "Vivre dans son milieu", ESVS, "Éducation au développement durable (EDD)", "La gestion des ordures à l'école", "CE2", "40 minutes", "Semaine N°18",
           "Adopter des comportements responsables vis-à-vis de l'environnement.",
           "Participer à la protection de son cadre de vie.",
           "Trier et éliminer correctement les déchets.",
@@ -644,7 +644,7 @@ FICHES = [
           "Interroger un parent sur un résistant de sa région et en faire un court exposé.",
           "Maîtrise des repères (date, lieu, motif de la résistance)."),
 
-    fiche("cm1-ist-paludisme", "Initiation Scientifique et Technologique (IST)", ESVS, "Éducation à la santé", "Le paludisme : transmission et prévention", "CM1", "45 minutes", "Semaine N°11",
+    fiche("cm1-ist-paludisme", "Initiation scientifique et technologique", ESVS, "Éducation à la santé", "Le paludisme : transmission et prévention", "CM1", "45 minutes", "Semaine N°11",
           "Adopter des comportements favorables à sa santé et à celle des autres.",
           "Expliquer le mode de transmission de maladies courantes et les moyens de prévention.",
           "Connaître le paludisme et ses moyens de prévention.",
@@ -808,7 +808,7 @@ FICHES = [
           "Chercher le chef-lieu et une activité économique de sa région d'origine.",
           "Nombre de régions bien placées (objectif ≥ 10/14)."),
 
-    fiche("cm2-ist-circuit-electrique", "Initiation Scientifique et Technologique (IST)", ESVS, "Sciences physiques", "Le circuit électrique simple", "CM2", "45 minutes", "Semaine N°24",
+    fiche("cm2-ist-circuit-electrique", "Initiation scientifique et technologique", ESVS, "Sciences physiques", "Le circuit électrique simple", "CM2", "45 minutes", "Semaine N°24",
           "Adopter une démarche scientifique pour comprendre et utiliser des objets techniques.",
           "Réaliser et expliquer des montages électriques simples.",
           "Réaliser un circuit électrique simple.",
@@ -835,7 +835,7 @@ FICHES = [
           "Fabriquer une lampe de poche avec une boîte de conserve recyclée.",
           "Montage réussi ; vocabulaire (ouvert/fermé, conducteur/isolant) ; règles de sécurité."),
 
-    fiche("cm2-civique-symboles-republique", "Vivre ensemble / Éducation civique", ESVS, "Éducation à la citoyenneté", "Les symboles de la République du Sénégal", "CM2", "45 minutes", "Semaine N°4",
+    fiche("cm2-civique-symboles-republique", "Vivre ensemble", ESVS, "Éducation à la citoyenneté", "Les symboles de la République du Sénégal", "CM2", "45 minutes", "Semaine N°4",
           "Adopter des comportements civiques et citoyens.",
           "Connaître et respecter les institutions et symboles de la République.",
           "Connaître les symboles de la République du Sénégal.",

@@ -193,6 +193,7 @@ fun AccueilScreen(nav: NavController) {
         ) {
             Text("Agent pédagogique sénégalais", style = MaterialTheme.typography.headlineSmall)
             Text("Fiches de leçon APC · Élémentaire CEB (CI → CM2)", style = MaterialTheme.typography.bodyMedium)
+            Text("La bibliothèque fonctionne sans internet.", style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(12.dp))
             Button(onClick = { nav.navigate("generer") }, modifier = Modifier.fillMaxWidth()) { Text("Générer une fiche avec l'IA") }
             OutlinedButton(onClick = { nav.navigate("bibliotheque") }, modifier = Modifier.fillMaxWidth()) {
@@ -307,10 +308,10 @@ fun GenererScreen(nav: NavController) {
                 ) { Text("Générer la fiche") }
             }
 
-            val deja = if (theme.trim().length > 2) rechercherFiches(FichesRepository.bibliotheque, discipline, classe, theme).take(3) else emptyList()
+            val deja = if (theme.trim().length > 2) rechercherFiches(FichesRepository.bibliotheque, discipline, classe, theme).take(5) else emptyList()
             if (deja.isNotEmpty() && !enCours) {
                 HorizontalDivider()
-                Text("Déjà dans la bibliothèque", style = MaterialTheme.typography.titleSmall)
+                Text("Déjà dans la bibliothèque (sans internet)", style = MaterialTheme.typography.titleSmall)
                 deja.forEach { f -> CarteFiche(f) { nav.navigate(routeFiche(f.id)) } }
             }
         }
@@ -338,8 +339,12 @@ private fun CarteFiche(fiche: FichePedagogique, onClick: () -> Unit) {
 fun ListeFichesScreen(nav: NavController, titre: String, fiches: List<FichePedagogique>, vide: String) {
     var recherche by remember { mutableStateOf("") }
     var classe by remember { mutableStateOf("") }
-    val classes = listOf("") + trierFiches(fiches).map { it.enTete.classe }.distinct()
-    val resultats = trierFiches(rechercherFiches(fiches, classe = classe, theme = recherche))
+    var discipline by remember { mutableStateOf("") }
+    val classes = remember(fiches.size) { listOf("") + trierFiches(fiches).map { it.enTete.classe }.distinct() }
+    val disciplines = remember(fiches.size) { listOf("") + fiches.map { it.enTete.discipline }.distinct().sorted() }
+    val resultats = remember(fiches.size, classe, discipline, recherche) {
+        trierFiches(rechercherFiches(fiches, discipline = discipline, classe = classe, theme = recherche))
+    }
 
     Ecran(titre, nav) { padding ->
         LazyColumn(
@@ -350,7 +355,11 @@ fun ListeFichesScreen(nav: NavController, titre: String, fiches: List<FichePedag
             if (fiches.isEmpty()) {
                 item { Message(vide, FondInfo) }
             } else {
+                if (titre == "Bibliothèque" && !FichesRepository.referentielCharge) {
+                    item { Message("Chargement du référentiel CEB (≈ 2 000 fiches)…", FondInfo) }
+                }
                 item { ChampListe("Classe", classe, classes, { classe = it }, vide = "Toutes les classes") }
+                item { ChampListe("Discipline", discipline, disciplines, { discipline = it }, vide = "Toutes les disciplines") }
                 item {
                     OutlinedTextField(
                         recherche, { recherche = it }, label = { Text("Mot du thème (ex. : fractions)") },

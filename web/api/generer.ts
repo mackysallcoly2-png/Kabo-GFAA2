@@ -56,7 +56,9 @@ export function construireConsigne(d: DemandeGeneration): string {
       ? `Rédige TOUT le contenu (valeurs des champs) en arabe standard, adapté aux élèves sénégalais. Les noms des clés JSON restent en français. Le champ "langue" vaut "ar".`
       : langue === 'en'
         ? `Rédige le contenu de la leçon (déroulement, objectifs) en anglais simple adapté aux débutants sénégalais ; les consignes pour l'enseignant peuvent être en français. Le champ "langue" vaut "en".`
-        : `Rédige tout en français. Le champ "langue" vaut "fr".`
+        : /langues? nationales?/i.test(d.discipline)
+          ? `Programme bilingue MOHEBS : la séance se déroule en langue nationale (${d.sousDomaine || 'wolof, pulaar ou seereer'}) avec une phase « Passerelle langue nationale → français ». Rédige les consignes en français en citant les mots et phrases à étudier dans la langue nationale, avec leur orthographe officielle. Le champ "langue" vaut "${/pulaar/i.test(d.sousDomaine ?? '') ? 'ff' : /seereer|serer/i.test(d.sousDomaine ?? '') ? 'srr' : 'wo'}".`
+          : `Rédige tout en français. Le champ "langue" vaut "fr".`
 
   return `Tu es un conseiller pédagogique sénégalais expert du Curriculum de l'Éducation de Base (CEB) et de l'APC.
 Rédige UNE fiche de préparation de leçon complète et directement utilisable en classe.
@@ -79,6 +81,7 @@ Exigences :
 - ${PHASES_APC}
 - Dans chaque phase, la description contient deux paragraphes séparés par un retour à la ligne : « **Enseignant** : … » (consignes précises, questions posées) et « **Élèves** : … » (activités et réponses attendues). Pas de tableau Markdown, pas de HTML.
 - La somme des durées des phases est égale à la durée de la séance.
+- Une situation de départ (situation significative) contextualisée, une synthèse (trace écrite) et 3 exercices d'évaluation avec leur corrigé.
 - Remédiation, prolongement/devoir et bilan concrets (le bilan peut être une grille d'observation brève).
 - ${consigneLangue}
 
@@ -86,7 +89,10 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de cette forme
 {
   "enTete": { "discipline": "", "domaine": "", "sousDomaine": "", "activite": "", "classe": "", "duree": "", "effectif": "", "semaine": "", "langue": "fr" },
   "elements": { "competenceDeBase": "", "palierDeCompetence": "", "objectifApprentissage": "", "objectifSeance": "", "contenus": "", "prerequis": "", "materiel": "", "documentation": "" },
+  "situationDepart": "",
   "deroulement": [ { "nom": "", "duree": "", "description": "" } ],
+  "synthese": "",
+  "exercices": [ { "enonce": "", "corrige": "" } ],
   "sectionsFinales": { "remediation": "", "prolongement": "", "bilan": "" }
 }`
 }
@@ -100,7 +106,7 @@ const SCHEMA_GEMINI = {
       type: 'OBJECT',
       properties: {
         discipline: chaine, domaine: chaine, sousDomaine: chaine, activite: chaine, classe: chaine,
-        duree: chaine, effectif: chaine, semaine: chaine, langue: { type: 'STRING', enum: ['fr', 'ar', 'en'] },
+        duree: chaine, effectif: chaine, semaine: chaine, langue: { type: 'STRING', enum: ['fr', 'ar', 'en', 'wo', 'ff', 'srr'] },
       },
       required: ['discipline', 'domaine', 'activite', 'classe', 'duree', 'effectif', 'semaine', 'langue'],
     },
@@ -111,6 +117,12 @@ const SCHEMA_GEMINI = {
         contenus: chaine, prerequis: chaine, materiel: chaine, documentation: chaine,
       },
       required: ['competenceDeBase', 'palierDeCompetence', 'objectifApprentissage', 'objectifSeance', 'contenus', 'prerequis', 'materiel', 'documentation'],
+    },
+    situationDepart: chaine,
+    synthese: chaine,
+    exercices: {
+      type: 'ARRAY',
+      items: { type: 'OBJECT', properties: { enonce: chaine, corrige: chaine }, required: ['enonce', 'corrige'] },
     },
     deroulement: {
       type: 'ARRAY',
@@ -126,7 +138,7 @@ const SCHEMA_GEMINI = {
       required: ['remediation', 'prolongement', 'bilan'],
     },
   },
-  required: ['enTete', 'elements', 'deroulement', 'sectionsFinales'],
+  required: ['enTete', 'elements', 'situationDepart', 'deroulement', 'synthese', 'exercices', 'sectionsFinales'],
 }
 
 /* ------------------------------------------------------------------ */
@@ -165,7 +177,7 @@ export function validerFiche(brut: unknown, d: DemandeGeneration) {
   const sf = (o.sectionsFinales ?? {}) as Record<string, unknown>
   const phases = Array.isArray(o.deroulement) ? o.deroulement : []
 
-  const langue = ['fr', 'ar', 'en'].includes(txt(e.langue)) ? (txt(e.langue) as 'fr' | 'ar' | 'en') : (d.langue ?? 'fr')
+  const langue = ['fr', 'ar', 'en', 'wo', 'ff', 'srr'].includes(txt(e.langue)) ? txt(e.langue) : (d.langue ?? 'fr')
   const fiche = {
     enTete: {
       discipline: txt(e.discipline, d.discipline) || d.discipline,
@@ -192,6 +204,12 @@ export function validerFiche(brut: unknown, d: DemandeGeneration) {
       .filter((p): p is Record<string, unknown> => !!p && typeof p === 'object')
       .map((p) => ({ nom: txt(p.nom), duree: txt(p.duree), description: txt(p.description).replace(/<br\s*\/?>/gi, '\n') }))
       .filter((p) => p.nom && p.description),
+    situationDepart: txt(o.situationDepart),
+    synthese: txt(o.synthese),
+    exercices: (Array.isArray(o.exercices) ? o.exercices : [])
+      .filter((x): x is Record<string, unknown> => !!x && typeof x === 'object')
+      .map((x) => ({ enonce: txt(x.enonce), corrige: txt(x.corrige) }))
+      .filter((x) => x.enonce),
     sectionsFinales: {
       remediation: txt(sf.remediation),
       prolongement: txt(sf.prolongement),

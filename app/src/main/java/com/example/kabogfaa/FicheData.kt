@@ -26,16 +26,19 @@ private const val LC = "Langue et Communication"
 private const val ESVS = "Éducation à la Science et à la Vie Sociale (ESVS)"
 private const val EPSA = "Éducation Physique, Sportive et Artistique (EPSA)"
 
+/** Disciplines alignées sur le référentiel des guides CEB (2026) et MOHEBS. */
 val DISCIPLINES = listOf(
-    DisciplineCEB("Français", LC, "fr", NIVEAUX, listOf("Communication orale", "Lecture", "Production d'écrits", "Grammaire", "Conjugaison", "Orthographe", "Vocabulaire", "Écriture")),
+    DisciplineCEB("Français", LC, "fr", NIVEAUX, listOf("Langage", "Expression orale", "Lecture", "Production d'écrits", "Récitation", "Grammaire", "Conjugaison", "Orthographe", "Vocabulaire")),
+    DisciplineCEB("Langues nationales", LC, "fr", NIVEAUX, listOf("Wolof", "Pulaar", "Seereer")),
     DisciplineCEB("Mathématiques", "Mathématiques", "fr", NIVEAUX, listOf("Activités numériques", "Activités géométriques", "Activités de mesure", "Résolution de problèmes")),
-    DisciplineCEB("Découverte du monde", ESVS, "fr", listOf("CI", "CP"), listOf("Découverte du milieu", "Éducation à la santé", "Vivre ensemble")),
-    DisciplineCEB("Histoire", ESVS, "fr", CE_CM, listOf("Histoire du Sénégal", "Histoire de l'Afrique")),
-    DisciplineCEB("Géographie", ESVS, "fr", CE_CM, listOf("Géographie du Sénégal", "Géographie de l'Afrique")),
-    DisciplineCEB("Initiation Scientifique et Technologique (IST)", ESVS, "fr", CE_CM, listOf("Sciences de la vie", "Sciences physiques", "Technologie", "Éducation à la santé")),
-    DisciplineCEB("Vivre ensemble / Éducation civique", ESVS, "fr", CE_CM, listOf("Éducation civique", "Éducation au développement durable (EDD)", "Éducation à la citoyenneté")),
-    DisciplineCEB("Éducation Physique et Sportive", EPSA, "fr", NIVEAUX, listOf("Activités athlétiques", "Jeux collectifs", "Gymnastique", "Jeux traditionnels")),
+    DisciplineCEB("Histoire", ESVS, "fr", NIVEAUX, listOf("Histoire du Sénégal", "Histoire de l'Afrique")),
+    DisciplineCEB("Géographie", ESVS, "fr", NIVEAUX, listOf("Géographie du Sénégal", "Géographie de l'Afrique")),
+    DisciplineCEB("Initiation scientifique et technologique", ESVS, "fr", NIVEAUX, listOf("Sciences de la vie", "Sciences physiques", "Technologie", "Éducation à la santé")),
+    DisciplineCEB("Vivre dans son milieu", ESVS, "fr", NIVEAUX, listOf("Environnement", "Éducation au développement durable (EDD)", "Hygiène et santé")),
+    DisciplineCEB("Vivre ensemble", ESVS, "fr", NIVEAUX, listOf("Éducation civique", "Éducation à la citoyenneté", "Règles de vie")),
+    DisciplineCEB("Éducation physique et sportive", EPSA, "fr", NIVEAUX, listOf("Activités athlétiques", "Jeux collectifs", "Gymnastique", "Jeux traditionnels")),
     DisciplineCEB("Arts plastiques", EPSA, "fr", NIVEAUX, listOf("Dessin", "Peinture", "Modelage", "Collage")),
+    DisciplineCEB("Arts scéniques", EPSA, "fr", NIVEAUX, listOf("Théâtre", "Danse", "Conte")),
     DisciplineCEB("Éducation musicale", EPSA, "fr", NIVEAUX, listOf("Chant", "Écoute musicale", "Rythme")),
     DisciplineCEB("Arabe", LC, "ar", NIVEAUX, listOf("التعبير الشفهي", "القراءة", "الكتابة", "القواعد", "التربية الإسلامية")),
     DisciplineCEB("Anglais", LC, "en", CE_CM, listOf("Oral communication", "Reading", "Writing", "Vocabulary"))
@@ -72,9 +75,12 @@ private val aliasDisciplines = mapOf(
     "english" to "anglais",
     "arabic" to "arabe",
     "eps" to "education physique et sportive",
-    "ist" to "initiation scientifique et technologique (ist)",
-    "sciences" to "initiation scientifique et technologique (ist)",
-    "ddm" to "decouverte du monde"
+    "ist" to "initiation scientifique et technologique",
+    "sciences" to "initiation scientifique et technologique",
+    "ln" to "langues nationales",
+    "wolof" to "langues nationales",
+    "pulaar" to "langues nationales",
+    "seereer" to "langues nationales"
 )
 
 internal fun normaliserDiscipline(discipline: String): String {
@@ -156,12 +162,24 @@ internal fun formatFiche(fiche: FichePedagogique): String {
     builder.append("   – Matériel : ${fiche.elements.materiel}\n")
     builder.append("   – Documentation : ${fiche.elements.documentation}\n\n")
 
+    if (fiche.vocabulaire.isNotEmpty()) builder.append("**Vocabulaire** : ${fiche.vocabulaire.joinToString(", ")}\n\n")
+    fiche.situationDepart?.let { builder.append("**SITUATION DE DÉPART**\n$it\n\n") }
+
     builder.append("**DÉROULEMENT**\n")
     fiche.deroulement.forEachIndexed { index, phase ->
         builder.append("\n**Phase ${index + 1} – ${phase.nom}** (${phase.duree})\n")
         builder.append("${phase.description.replace(Regex("<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")}\n")
     }
     builder.append("\n")
+
+    fiche.synthese?.let { builder.append("**SYNTHÈSE / TRACE ÉCRITE**\n$it\n\n") }
+    if (fiche.exercices.isNotEmpty()) {
+        builder.append("**EXERCICES D'ÉVALUATION**\n")
+        fiche.exercices.forEachIndexed { i, e -> builder.append("${i + 1}. ${e.enonce}\n") }
+        builder.append("\n**CORRIGÉS**\n")
+        fiche.exercices.forEachIndexed { i, e -> if (e.corrige.isNotBlank()) builder.append("${i + 1}. ${e.corrige}\n") }
+        builder.append("\n")
+    }
 
     builder.append("**SECTIONS FINALES**\n")
     builder.append("• **Remédiation** : ${fiche.sectionsFinales.remediation}\n")

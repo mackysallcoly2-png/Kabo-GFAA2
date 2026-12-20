@@ -65,6 +65,8 @@ button.lien.danger-lien { color: var(--rouge); }
 button.lien.en-ligne { padding: 0; font-weight: 600; }
 a { color: var(--vert-fonce); }
 button.lien { background: none; color: var(--vert-fonce); padding: 8px 0 0; text-decoration: underline; }
+button.lien:hover:not(:disabled) { background: none; color: var(--vert); }
+button.lien.danger-lien:hover:not(:disabled) { color: var(--rouge); }
 
 .alerte { margin: 0 0 16px; border-color: var(--rouge); color: #a3121a; background: #fff5f5; }
 .info, .avertissement {
@@ -105,6 +107,19 @@ label.radio input { width: auto; }
 }
 @keyframes tourner { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .roue { animation-duration: 3s; } }
+
+/* Sections enrichies */
+.encadre { background: #f6faf7; border-left: 4px solid var(--vert); border-radius: 6px; padding: 10px 14px; }
+.encadre p { margin: 0 0 6px; }
+.encadre p:last-child { margin-bottom: 0; }
+.encadre.synthese { border-left-color: var(--jaune); background: #fffdf0; }
+.vocabulaire { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.exercices { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.exercices p { margin: 0; }
+.corrige { margin-top: 4px; padding: 6px 10px; background: #eef7f0; border-radius: 6px; font-size: .93rem; }
+.titre-section { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.titre-section button.lien { padding: 0; }
+.chargement { color: var(--gris); }
 
 /* Éditeur */
 .editeur section { margin-top: 22px; }

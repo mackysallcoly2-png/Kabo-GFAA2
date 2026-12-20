@@ -17,6 +17,21 @@ class FicheDataTest {
             .map { it.copy(id = FicheJson.identifiant(it)) }
     }
 
+    private val referentiel: List<FichePedagogique> by lazy {
+        FicheJson.lireReferentiel(File("src/main/assets/referentiel-ceb.json").readText(Charsets.UTF_8))
+    }
+
+    @Test
+    fun referentiel_ceb_complet() {
+        assertEquals(1957, referentiel.size)
+        assertEquals(referentiel.size, referentiel.map { it.id }.toSet().size)
+        assertTrue(referentiel.all { it.exercices.isNotEmpty() && !it.synthese.isNullOrBlank() })
+        assertTrue(rechercherFiches(referentiel, "Langues nationales", "CI").size > 10)
+        val f = referentiel.first()
+        assertEquals(f, FicheJson.lireListe(FicheJson.ecrireListe(listOf(f))).single())
+        assertTrue(formatFiche(f).contains("CORRIGÉS"))
+    }
+
     @Test
     fun classe_ecritures_equivalentes() {
         assertEquals("4e", normaliserClasse("4ème"))

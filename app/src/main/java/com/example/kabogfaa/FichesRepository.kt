@@ -1,7 +1,12 @@
 package com.example.kabogfaa
 
 import android.content.Context
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import android.os.Handler
+import android.os.Looper
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -21,7 +26,12 @@ object FichesRepository {
     private var dossier: File? = null
     private var prefs: android.content.SharedPreferences? = null
 
-    var bibliotheque: List<FichePedagogique> = emptyList()
+    /** Bibliothèque complète : fiches rédigées + référentiel CEB/MOHEBS (observable par Compose). */
+    var bibliotheque: List<FichePedagogique> by mutableStateOf(emptyList())
+        private set
+
+    /** Faux tant que le référentiel CEB (≈ 2 000 fiches) est en cours de lecture. */
+    var referentielCharge: Boolean by mutableStateOf(false)
         private set
 
     /** Liste observable par Compose : l'écran se met à jour tout seul. */
@@ -32,15 +42,31 @@ object FichesRepository {
         val app = context.applicationContext
         dossier = app.filesDir
         prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        bibliotheque = try {
+        val redigees = try {
             app.assets.open("fiches.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
                 .let { FicheJson.lireListe(it) }
                 .map { it.copy(id = FicheJson.identifiant(it), source = "base") }
         } catch (e: Exception) {
             emptyList()
         }
+        bibliotheque = redigees
         mesFiches.clear()
         mesFiches.addAll(lireMesFiches())
+
+        // Le référentiel est volumineux : lecture en arrière-plan pour ne pas bloquer le démarrage.
+        Thread {
+            val referentiel = try {
+                app.assets.open("referentiel-ceb.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    .let { FicheJson.lireReferentiel(it) }
+                    .map { it.copy(source = "base") }
+            } catch (e: Exception) {
+                emptyList()
+            }
+            Handler(Looper.getMainLooper()).post {
+                bibliotheque = redigees + referentiel
+                referentielCharge = true
+            }
+        }.start()
     }
 
     private fun fichier(): File? = dossier?.let { File(it, FICHIER_MES_FICHES) }

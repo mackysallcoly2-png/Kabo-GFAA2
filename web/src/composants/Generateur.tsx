@@ -5,12 +5,13 @@ import { rechercherFiches, titreFiche, type FichePedagogique } from '../fiches'
 import { ecrirePreferences, lirePreferences } from '../stockage'
 
 interface Props {
+  bibliotheque: FichePedagogique[]
   onFicheGeneree: (f: FichePedagogique) => void
   onOuvrir: (f: FichePedagogique) => void
   onNouvelleVierge: () => void
 }
 
-export function Generateur({ onFicheGeneree, onOuvrir, onNouvelleVierge }: Props) {
+export function Generateur({ bibliotheque, onFicheGeneree, onOuvrir, onNouvelleVierge }: Props) {
   const prefs = useMemo(() => lirePreferences(), [])
   const [classe, setClasse] = useState<Niveau>('CE1')
   const [discipline, setDiscipline] = useState('Français')
@@ -52,7 +53,10 @@ export function Generateur({ onFicheGeneree, onOuvrir, onNouvelleVierge }: Props
   const fournisseurEffectif: Fournisseur | null = dispo
     ? dispo[fournisseur] ? fournisseur : dispo.gemini ? 'gemini' : dispo.claude ? 'claude' : null
     : null
-  const dejaDansLaBase = theme.trim().length > 2 ? rechercherFiches(discipline, classe, theme).slice(0, 3) : []
+  const dejaDansLaBase = useMemo(
+    () => (theme.trim().length > 2 ? rechercherFiches(discipline, classe, theme, bibliotheque).slice(0, 6) : []),
+    [discipline, classe, theme, bibliotheque],
+  )
 
   const changerClasse = (n: Niveau) => {
     setClasse(n)
@@ -112,8 +116,8 @@ export function Generateur({ onFicheGeneree, onOuvrir, onNouvelleVierge }: Props
         {serveur === 'chargement' && <p className="info">Vérification du service de génération…</p>}
         {indisponible && (
           <p className="avertissement">
-            La génération par IA n'est pas disponible sur ce serveur (clé API non configurée ou pas de connexion).
-            Vous pouvez consulter la <a href="#/bibliotheque">bibliothèque de fiches</a> ou <button type="button" className="lien en-ligne" onClick={onNouvelleVierge}>rédiger une fiche vierge</button>.
+            La génération par IA n'est pas disponible (pas de connexion ou clé API non configurée).
+            Saisissez un thème : les fiches correspondantes de la bibliothèque hors ligne s'affichent ci-dessous. Vous pouvez aussi parcourir la <a href="#/bibliotheque">bibliothèque</a> ou <button type="button" className="lien en-ligne" onClick={onNouvelleVierge}>rédiger une fiche vierge</button>.
           </p>
         )}
 
@@ -206,13 +210,13 @@ export function Generateur({ onFicheGeneree, onOuvrir, onNouvelleVierge }: Props
 
       {dejaDansLaBase.length > 0 && !enCours && (
         <section className="resultats">
-          <h2>Déjà disponible dans la bibliothèque</h2>
+          <h2>Déjà disponible dans la bibliothèque (sans internet)</h2>
           <ul className="cartes">
             {dejaDansLaBase.map((f) => (
               <li key={f.id}>
                 <button className="carte" onClick={() => onOuvrir(f)}>
                   <span className="carte-titre" dir="auto">{titreFiche(f)}</span>
-                  <span className="carte-domaine">{f.enTete.classe} · {f.enTete.discipline}</span>
+                  <span className="carte-domaine">{f.enTete.classe} · {f.enTete.discipline}{f.enTete.sousDomaine ? ` · ${f.enTete.sousDomaine}` : ''}</span>
                 </button>
               </li>
             ))}
