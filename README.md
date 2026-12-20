@@ -4,7 +4,7 @@ Deux applications qui partagent les mêmes données et le même générateur :
 
 | Dossier | Contenu |
 |---|---|
-| `web/` | Application web (Vite + React + TypeScript) et fonction serveur `web/api/generer.ts` (Vercel) |
+| `web/` | Application web (Vite + React + TypeScript) et fonction serveur `web/api/generer.ts` (Netlify ou Vercel) |
 | `app/` | Application Android (Kotlin, Jetpack Compose) |
 | `web/src/data/fiches.json` | Bibliothèque de fiches (copie identique dans `app/src/main/assets/fiches.json`) |
 | `scripts/fiches_ceb.py` | Source des 32 fiches élémentaires CI → CM2 ; régénère les deux fichiers JSON |
@@ -17,7 +17,7 @@ Deux applications qui partagent les mêmes données et le même générateur :
 - **Web** : modification complète d'une fiche, export **Word (.doc)**, impression / **PDF** au format A4, copie du texte.
 - **Android** : génération, bibliothèque, Mes fiches, partage (WhatsApp, e-mail…).
 - **Arabe** affiché de droite à gauche ; fiches d'anglais pour le CE et le CM.
-- **Sécurité** : les clés d'IA restent sur le serveur Vercel ; ni le navigateur ni l'APK ne les contiennent. Un code d'accès facultatif limite l'usage aux enseignants de l'école.
+- **Sécurité** : les clés d'IA restent sur le serveur (Netlify ou Vercel) ; ni le navigateur ni l'APK ne les contiennent. Un code d'accès facultatif limite l'usage aux enseignants de l'école.
 
 ## 1. Tester en local (Windows PowerShell)
 
@@ -38,7 +38,16 @@ npm test          # tests automatiques
 npm run build     # version de production dans web\dist
 ```
 
-## 2. Déployer sur Vercel
+## 2. Déployer sur Netlify (site actuel : https://kabo-gfaa.netlify.app)
+
+Le site est déjà relié au dépôt : chaque fusion sur `master` le redéploie. `netlify.toml` déclare la fonction `web/netlify/functions/generer.ts`, servie à l'adresse `/api/generer`.
+
+1. Sur <https://app.netlify.com/projects/kabo-gfaa>, ouvrez **Project configuration → Environment variables → Add a variable**.
+2. Ajoutez au moins une clé (cochez « Contains secret values ») : `GEMINI_API_KEY` et/ou `ANTHROPIC_API_KEY`. Les variables facultatives sont les mêmes que pour Vercel (tableau ci-dessous).
+3. **Deploys → Trigger deploy → Deploy site** pour que la fonction lise les nouvelles variables.
+4. Vérification : <https://kabo-gfaa.netlify.app/api/generer> doit afficher `"gemini":true` ou `"claude":true`.
+
+## 2 bis. Ou déployer sur Vercel
 
 1. Sur <https://vercel.com>, **Add New… → Project**, importez le dépôt GitHub `Kabo-GFAA2`.
 2. **Root Directory** : `web` (le framework Vite est détecté ; `vercel.json` fait le reste).
@@ -59,7 +68,7 @@ Sans `KABO_CODE_ACCES`, toute personne qui connaît l'adresse du site peut gén�
 ## 3. Application Android
 
 1. Ouvrez le dossier racine du dépôt dans **Android Studio** et laissez Gradle se synchroniser.
-2. L'adresse du serveur par défaut est `https://kabo-gfaa2.vercel.app` (`app/build.gradle.kts`, champ `API_BASE_URL`). Si votre projet Vercel a une autre adresse, modifiez-la là ou dans l'écran **Paramètres** de l'application.
+2. L'adresse du serveur par défaut est `https://kabo-gfaa.netlify.app` (`app/build.gradle.kts`, champ `API_BASE_URL`). Si vous utilisez une autre adresse, modifiez-la là ou dans l'écran **Paramètres** de l'application.
 3. **Run ▶** ou **Build → Build APK(s)**. Tests unitaires : `.\gradlew.bat test`.
 
 ## Ajouter ou corriger une fiche de la bibliothèque

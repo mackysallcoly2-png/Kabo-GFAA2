@@ -453,9 +453,9 @@ fun ParametresScreen(nav: NavController) {
             modifier = Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("La génération passe par votre site Kabo GFAA déployé sur Vercel. Les clés d'IA restent sur le serveur, jamais sur le téléphone.")
+            Text("La génération passe par votre site Kabo GFAA en ligne (Netlify ou Vercel). Les clés d'IA restent sur le serveur, jamais sur le téléphone.")
             OutlinedTextField(
-                adresse, { adresse = it; enregistre = false }, label = { Text("Adresse du site (ex. : kabo-gfaa2.vercel.app)") },
+                adresse, { adresse = it; enregistre = false }, label = { Text("Adresse du site (ex. : kabo-gfaa.netlify.app)") },
                 singleLine = true, modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(

@@ -20,9 +20,9 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Adresse du site Kabo GFAA (Vercel) qui héberge /api/generer.
+        // Adresse du site Kabo GFAA (Netlify) qui héberge /api/generer.
         // Modifiable ensuite dans l'écran « Paramètres » de l'application.
-        buildConfigField("String", "API_BASE_URL", "\"https://kabo-gfaa2.vercel.app\"")
+        buildConfigField("String", "API_BASE_URL", "\"https://kabo-gfaa.netlify.app\"")
     }
 
     buildTypes {
