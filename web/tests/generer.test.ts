@@ -126,3 +126,29 @@ describe('point d\'entrée POST', () => {
     expect(((await rep.json()) as { erreur: string }).erreur).toMatch(/Quota/)
   })
 })
+
+describe('clés API', () => {
+  it('nettoie les clés collées avec espaces ou guillemets', async () => {
+    const { nettoyerCle } = await import('../api/generer.ts')
+    expect(nettoyerCle('  "AIzaXYZ"\n')).toBe('AIzaXYZ')
+    expect(nettoyerCle(undefined)).toBe('')
+  })
+
+  it('explique une clé refusée sans la révéler', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: { message: 'API key not valid. Please pass a valid API key.' } }, { status: 400 })))
+    const rep = await traiterGeneration(requete(demande), { GEMINI_API_KEY: 'sk-ant-secret123' })
+    const { erreur } = (await rep.json()) as { erreur: string }
+    expect(rep.status).toBe(500)
+    expect(erreur).toMatch(/inversées/)
+    expect(erreur).not.toContain('secret123')
+    expect(erreur).not.toMatch(/sur Vercel/)
+  })
+
+  it('envoie la clé nettoyée au fournisseur', async () => {
+    const fetchMock = vi.fn(async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(ficheIa) }] } }] }))
+    vi.stubGlobal('fetch', fetchMock)
+    await traiterGeneration(requete(demande), { GEMINI_API_KEY: ' "AIzaPropre" ' })
+    const init = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1]
+    expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe('AIzaPropre')
+  })
+})

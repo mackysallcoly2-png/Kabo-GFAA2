@@ -236,7 +236,7 @@ export function lireDemande(corps: unknown): DemandeGeneration {
 /* Appels aux fournisseurs                                              */
 /* ------------------------------------------------------------------ */
 
-async function appeler(url: string, init: RequestInit, nom: string): Promise<Record<string, unknown>> {
+async function appeler(url: string, init: RequestInit, nom: string, conseil = ''): Promise<Record<string, unknown>> {
   const controle = new AbortController()
   const minuterie = setTimeout(() => controle.abort(), DELAI_MS)
   try {
@@ -244,9 +244,12 @@ async function appeler(url: string, init: RequestInit, nom: string): Promise<Rec
     const corps = (await rep.json().catch(() => ({}))) as Record<string, unknown>
     if (!rep.ok) {
       const detail = (corps.error as { message?: string } | undefined)?.message ?? ''
-      if (rep.status === 401 || rep.status === 403) throw new ErreurGeneration(`Clé API ${nom} refusée. Vérifiez la variable d'environnement sur Vercel.`, 500)
+      const cleRefusee = rep.status === 401 || rep.status === 403 || (rep.status === 400 && /api key/i.test(detail))
+      if (cleRefusee) {
+        throw new ErreurGeneration(`Clé API ${nom} refusée par le service.${conseil} Corrigez la variable d'environnement chez votre hébergeur (Netlify ou Vercel), puis redéployez.`, 500)
+      }
       if (rep.status === 429) throw new ErreurGeneration(`Quota ${nom} atteint. Patientez une minute ou changez de fournisseur.`, 429)
-      if (rep.status === 404) throw new ErreurGeneration(`Modèle ${nom} introuvable. Vérifiez la variable de modèle sur Vercel. ${detail}`.trim(), 500)
+      if (rep.status === 404) throw new ErreurGeneration(`Modèle ${nom} introuvable. Vérifiez la variable de modèle chez votre hébergeur. ${detail}`.trim(), 500)
       throw new ErreurGeneration(`Erreur du service ${nom} (${rep.status}). ${detail}`.trim())
     }
     return corps
@@ -266,13 +269,14 @@ async function genererAvecGemini(d: DemandeGeneration, env: Env) {
     url,
     {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY ?? '' },
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': nettoyerCle(env.GEMINI_API_KEY) },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: construireConsigne(d) }] }],
         generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA_GEMINI, temperature: 0.7 },
       }),
     },
     'Gemini',
+    conseilCle('gemini', nettoyerCle(env.GEMINI_API_KEY)),
   )
   const candidats = corps.candidates as { content?: { parts?: { text?: string }[] }; finishReason?: string }[] | undefined
   const texte = candidats?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? ''
@@ -291,7 +295,7 @@ async function genererAvecClaude(d: DemandeGeneration, env: Env) {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'x-api-key': env.ANTHROPIC_API_KEY ?? '',
+        'x-api-key': nettoyerCle(env.ANTHROPIC_API_KEY),
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
@@ -302,6 +306,7 @@ async function genererAvecClaude(d: DemandeGeneration, env: Env) {
       }),
     },
     'Claude',
+    conseilCle('claude', nettoyerCle(env.ANTHROPIC_API_KEY)),
   )
   const blocs = corps.content as { type: string; text?: string }[] | undefined
   const texte = blocs?.filter((b) => b.type === 'text').map((b) => b.text ?? '').join('') ?? ''
@@ -310,8 +315,29 @@ async function genererAvecClaude(d: DemandeGeneration, env: Env) {
   return { fiche: validerFiche(extraireJson(texte), d), modele }
 }
 
+/** Retire espaces, retours à la ligne et guillemets laissés par un copier-coller. */
+export function nettoyerCle(cle: string | undefined): string {
+  return (cle ?? '').trim().replace(/^["'`]+|["'`]+$/g, '').trim()
+}
+
+/** Vérifie l'allure de la clé pour donner un conseil précis (sans jamais l'afficher). */
+export function conseilCle(fournisseur: Fournisseur, cle: string): string {
+  if (!cle) return ''
+  if (fournisseur === 'gemini' && !cle.startsWith('AIza')) {
+    return cle.startsWith('sk-ant-')
+      ? ' La valeur de GEMINI_API_KEY ressemble à une clé Claude : les deux clés semblent inversées.'
+      : ' Une clé Gemini commence normalement par « AIza » (Google AI Studio → Get API key).'
+  }
+  if (fournisseur === 'claude' && !cle.startsWith('sk-ant-')) {
+    return cle.startsWith('AIza')
+      ? ' La valeur de ANTHROPIC_API_KEY ressemble à une clé Gemini : les deux clés semblent inversées.'
+      : ' Une clé Claude commence normalement par « sk-ant- » (console.anthropic.com → API Keys).'
+  }
+  return ' La clé a le bon format : elle a peut-être été révoquée, ou le compte n\'a pas de crédit/facturation actif.'
+}
+
 export function fournisseursDisponibles(env: Env) {
-  return { gemini: !!env.GEMINI_API_KEY, claude: !!env.ANTHROPIC_API_KEY }
+  return { gemini: !!nettoyerCle(env.GEMINI_API_KEY), claude: !!nettoyerCle(env.ANTHROPIC_API_KEY) }
 }
 
 /* ------------------------------------------------------------------ */
