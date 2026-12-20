@@ -87,6 +87,7 @@ Exigences :
 - Une situation de départ (situation significative) contextualisée, une synthèse (trace écrite) et 3 exercices d'évaluation avec leur corrigé.
 - Remédiation, prolongement/devoir et bilan concrets (le bilan peut être une grille d'observation brève).
 - ${consigneLangue}
+- Sois concis, comme sur une vraie fiche de préparation : chaque champ en 1 ou 2 phrases, chaque paragraphe « Enseignant » ou « Élèves » en 40 mots au plus, 4 ou 5 phases, l'ensemble de la fiche en 900 mots au plus.
 
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de cette forme exacte :
 {
