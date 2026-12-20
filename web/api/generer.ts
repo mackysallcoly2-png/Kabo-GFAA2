@@ -8,7 +8,7 @@
  *   Noms acceptés aussi : kabo_gfaa2_gemini_key / GOOGLE_API_KEY et kabo_gfaa2_claude_key / CLAUDE_API_KEY.
  *   Si plusieurs sont définis, la valeur qui a la forme d'une vraie clé (AIza… / sk-ant-…) est retenue.
  *   GEMINI_MODEL        défaut : gemini-3.8-flash
- *   ANTHROPIC_MODEL     défaut : claude-sonnet-5-5
+ *   ANTHROPIC_MODEL     défaut : claude-haiku-5-5 (rapide : les fonctions Netlify sont coupées après ~30 s)
  *   KABO_CODE_ACCES     facultatif : code à saisir dans l'application pour pouvoir générer
  *
  * GET  /api/generer  -> { fournisseurs: { gemini, claude }, codeRequis }
@@ -36,8 +36,9 @@ export interface DemandeGeneration {
 type Env = Record<string, string | undefined>
 
 const MODELE_GEMINI = 'gemini-3.8-flash'
-const MODELE_CLAUDE = 'claude-sonnet-5-5'
-const DELAI_MS = 55_000
+const MODELE_CLAUDE = 'claude-haiku-5-5'
+/** Sous la limite d'exécution des fonctions Netlify (~30 s) pour toujours renvoyer un message clair. */
+const DELAI_MS = 26_000
 const LONGUEUR_MAX = 400
 
 /* ------------------------------------------------------------------ */
@@ -275,7 +276,9 @@ async function appeler(url: string, init: RequestInit, nom: string, conseil = ''
     return corps
   } catch (err) {
     if (err instanceof ErreurGeneration) throw err
-    if ((err as Error).name === 'AbortError') throw new ErreurGeneration(`${nom} a mis trop de temps à répondre. Réessayez.`, 504)
+    if ((err as Error).name === 'AbortError') {
+      throw new ErreurGeneration(`${nom} a mis trop de temps à répondre. Réessayez, ou choisissez l'autre moteur d'IA.`, 504)
+    }
     throw new ErreurGeneration(`Impossible de joindre ${nom}.`)
   } finally {
     clearTimeout(minuterie)
@@ -320,7 +323,7 @@ async function genererAvecClaude(d: DemandeGeneration, env: Env) {
       },
       body: JSON.stringify({
         model: modele,
-        max_tokens: 6000,
+        max_tokens: 5000,
         system: 'Tu produis des fiches pédagogiques au format JSON strict. Tu ne réponds jamais avec autre chose que l\'objet JSON demandé.',
         messages: [{ role: 'user', content: construireConsigne(d) }],
       }),

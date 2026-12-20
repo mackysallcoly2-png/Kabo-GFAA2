@@ -61,7 +61,7 @@ Le site est déjà relié au dépôt : chaque fusion sur `master` le redéploie.
    | `GEMINI_API_KEY` | clé Google AI Studio (<https://aistudio.google.com/apikey>) |
    | `ANTHROPIC_API_KEY` | clé Claude (<https://console.anthropic.com>) |
    | `GEMINI_MODEL` | facultatif, défaut `gemini-3.8-flash` |
-   | `ANTHROPIC_MODEL` | facultatif, défaut `claude-sonnet-5-5` |
+   | `ANTHROPIC_MODEL` | facultatif, défaut `claude-haiku-5-5` (rapide ; un modèle plus lent peut dépasser la limite de 30 s de Netlify) |
    | `KABO_CODE_ACCES` | facultatif : code à saisir dans l'application pour pouvoir générer (non utilisé actuellement) |
 
 4. **Deploy**. Après un changement de variable, relancez un déploiement (**Deployments → Redeploy**).

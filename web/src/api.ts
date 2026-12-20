@@ -64,7 +64,9 @@ export async function genererFiche(demande: DemandeFiche, codeAcces?: string, si
       json?.erreur ??
       (rep.status === 404
         ? "Le service de génération n'est pas disponible sur cette adresse (fonction /api/generer absente)."
-        : `Le serveur a répondu avec une erreur (${rep.status}).`)
+        : rep.status === 502 || rep.status === 504
+          ? "La génération a pris trop de temps et a été interrompue par l'hébergeur. Réessayez, ou choisissez l'autre moteur d'IA."
+          : `Le serveur a répondu avec une erreur (${rep.status}).`)
     throw new ErreurApi(message, !!json?.codeRequis)
   }
   if (!estFiche(json.fiche)) throw new ErreurApi("La fiche reçue est incomplète. Réessayez.")
