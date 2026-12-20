@@ -132,6 +132,9 @@ describe('clés API', () => {
     const { nettoyerCle } = await import('../api/generer.ts')
     expect(nettoyerCle('  "AIzaXYZ"\n')).toBe('AIzaXYZ')
     expect(nettoyerCle(undefined)).toBe('')
+    expect(nettoyerCle('GEMINI_API_KEY="AIzaXYZ"')).toBe('AIzaXYZ')
+    expect(nettoyerCle('ANTHROPIC_API_KEY = sk-ant-abc')).toBe('sk-ant-abc')
+    expect(nettoyerCle('Bearer sk-ant-abc')).toBe('sk-ant-abc')
   })
 
   it('explique une clé refusée sans la révéler', async () => {

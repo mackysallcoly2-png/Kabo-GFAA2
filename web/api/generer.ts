@@ -335,7 +335,12 @@ async function genererAvecClaude(d: DemandeGeneration, env: Env) {
 
 /** Retire espaces, retours à la ligne et guillemets laissés par un copier-coller. */
 export function nettoyerCle(cle: string | undefined): string {
-  return (cle ?? '').trim().replace(/^["'`]+|["'`]+$/g, '').trim()
+  return (cle ?? '')
+    .trim()
+    .replace(/^(?:export\s+)?[A-Z][A-Z0-9_]*\s*[=:]\s*/, '') // ligne entière collée : « GEMINI_API_KEY=AIza… »
+    .replace(/^bearer\s+/i, '')
+    .replace(/^["'`]+|["'`]+$/g, '')
+    .trim()
 }
 
 /** Vérifie l'allure de la clé pour donner un conseil précis (sans jamais l'afficher). */
