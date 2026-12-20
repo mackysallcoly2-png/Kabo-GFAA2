@@ -1,0 +1,1762 @@
+[
+  {
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Géométrie",
+      "classe": "4ème",
+      "duree": "55 minutes",
+      "effectif": "45 élèves",
+      "semaine": "N°17"
+    },
+    "elements": {
+      "competenceDeBase": "Utiliser les propriétés des figures géométriques pour résoudre des problèmes.",
+      "palierDeCompetence": "Appliquer le théorème de Pythagore et sa réciproque.",
+      "objectifApprentissage": "Découvrir et appliquer le théorème de Pythagore.",
+      "objectifSeance": "À la fin de la séance, l'élève sera capable de calculer la longueur d'un côté d'un triangle rectangle en utilisant le théorème de Pythagore.",
+      "prerequis": "Triangle rectangle, carré d'un nombre.",
+      "materiel": "Équerre, règle, tableau, figures de triangles rectangles.",
+      "documentation": "Manuel de Mathématiques 4ème."
+    },
+    "deroulement": [
+      {
+        "nom": "Situation de découverte",
+        "duree": "15 min",
+        "description": "**Enseignant** : Dessine un triangle rectangle avec les côtés de l'angle droit mesurant 3 cm et 4 cm. Il demande aux élèves de mesurer le troisième côté (l'hypoténuse). Il pose la question : \"Y a-t-il une relation entre les longueurs 3, 4 et 5 ?\". Il les invite à calculer 3², 4² et 5².\n**Élèves** : Mesurent l'hypoténuse (5 cm). Calculent les carrés (9, 16, 25) et constatent que 9 + 16 = 25."
+      },
+      {
+        "nom": "Institutionnalisation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Énonce le théorème de Pythagore : \"Dans un triangle rectangle, le carré de la longueur de l'hypoténuse est égal à la somme des carrés des longueurs des deux autres côtés.\" (a² + b² = c²). Il montre comment l'utiliser pour trouver une longueur inconnue.\n**Trace écrite**: Leçon avec l'énoncé du théorème et un exemple.\n**Élèves** : Recopient la leçon."
+      },
+      {
+        "nom": "Exercice d'application",
+        "duree": "20 min",
+        "description": "**Enseignant** : Propose un exercice. \"Un triangle ABC est rectangle en A. AB = 6 cm, AC = 8 cm. Calculez la longueur de l'hypoténuse BC.\"\n**Élèves** : Appliquent le théorème pour trouver BC = 10 cm."
+      },
+      {
+        "nom": "Correction",
+        "duree": "5 min",
+        "description": "**Enseignant** : Corrige l'exercice au tableau.\n**Élèves** : Corrigent leurs erreurs."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Revenir à la manipulation avec des carrés construits sur chaque côté d'un triangle rectangle pour visualiser l'égalité des aires.",
+      "prolongement": "Introduire la réciproque du théorème de Pythagore pour prouver qu'un triangle est rectangle.",
+      "bilan": "(Vérifier que la formule est bien appliquée et que l'hypoténuse est correctement identifiée.)"
+    }
+  },
+  {
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Grammaire",
+      "classe": "3ème",
+      "duree": "50 minutes",
+      "effectif": "40 élèves",
+      "semaine": "N°18"
+    },
+    "elements": {
+      "competenceDeBase": "Analyser la phrase complexe.",
+      "palierDeCompetence": "Identifier les différentes natures de propositions subordonnées.",
+      "objectifApprentissage": "Identifier et analyser la proposition subordonnée complétive conjonctive.",
+      "objectifSeance": "À la fin de la séance, l'élève sera capable d'identifier la proposition subordonnée complétive introduite par 'que' et de donner sa fonction (COD du verbe principal).",
+      "prerequis": "La phrase complexe, le verbe, le COD.",
+      "materiel": "Tableau, corpus de phrases.",
+      "documentation": "Manuel de Français 3ème."
+    },
+    "deroulement": [
+      {
+        "nom": "Observation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Écrit deux phrases au tableau : 1. \"Je pense **à mon voyage**.\" 2. \"Je pense **que je vais voyager**.\". Il demande : \"Quelle est la fonction de 'à mon voyage' dans la phrase 1 ?\" (COI). \"Par quoi ce groupe de mots est-il remplacé dans la phrase 2 ?\" (une proposition). \"Quel est le petit mot qui introduit cette proposition ?\" ('que').\n**Élèves** : Analysent les phrases et identifient la proposition subordonnée."
+      },
+      {
+        "nom": "Analyse et structuration",
+        "duree": "20 min",
+        "description": "**Enseignant** : Explique que cette proposition, introduite par 'que' et qui complète le verbe, est une **proposition subordonnée complétive**. Sa fonction est le plus souvent **COD du verbe de la principale**. Il donne d'autres exemples avec des verbes de pensée ou de déclaration (je crois que, j'affirme que, je souhaite que...).\n**Trace écrite**: Leçon sur la complétive avec sa nature et sa fonction.\n**Élèves** : Notent la leçon."
+      },
+      {
+        "nom": "Exercice",
+        "duree": "15 min",
+        "description": "**Enseignant** : Propose des phrases. Les élèves doivent souligner la proposition subordonnée complétive et donner sa fonction.\n**Élèves** : Font l'exercice sur leur cahier."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Utiliser la manipulation : remplacer la proposition complétive par \"cela\" ou \"quelque chose\" pour prouver sa fonction de COD (Je pense cela).",
+      "prolongement": "Étudier les complétives introduites par 'à ce que' ou 'de ce que'.",
+      "bilan": "(Vérifier que la distinction avec la proposition relative (introduite aussi par 'que') est comprise.)"
+    }
+  },
+  {
+    "enTete": {
+      "discipline": "Anglais",
+      "domaine": "Communication orale",
+      "classe": "5ème",
+      "duree": "50 minutes",
+      "effectif": "40 élèves",
+      "semaine": "N°19"
+    },
+    "elements": {
+      "competenceDeBase": "Interagir dans des situations de la vie quotidienne.",
+      "palierDeCompetence": "Demander et donner des informations pratiques (direction, etc.).",
+      "objectifApprentissage": "Savoir demander et indiquer un chemin simple.",
+      "objectifSeance": "À la fin de la séance, l'élève sera capable de jouer un court dialogue pour demander son chemin (Excuse me, where is the...?) et indiquer une direction simple en utilisant 'go straight on', 'turn left', 'turn right'.",
+      "prerequis": "Vocabulaire de base (school, market, hospital), salutations.",
+      "materiel": "Plan simple d'un quartier dessiné au tableau, flashcards (images des lieux).",
+      "documentation": "Programme d'Anglais 5ème."
+    },
+    "deroulement": [
+      {
+        "nom": "Warm-up / Présentation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Dessine un plan simple au tableau avec des lieux (school, market, bank...). Il présente le vocabulaire : 'Go straight on', 'Turn left', 'Turn right' en mimant les gestes. Il modélise un dialogue simple : \"Excuse me, where is the market, please?\" - \"Go straight on and turn right.\"\n**Élèves** : Répètent le vocabulaire et le dialogue."
+      },
+      {
+        "nom": "Pratique guidée",
+        "duree": "15 min",
+        "description": "**Enseignant** : Pose des questions aux élèves en utilisant le plan. \"I am at the school. How can I go to the bank?\" Les élèves répondent en utilisant les expressions apprises.\n**Élèves** : En binômes, ils se posent des questions et répondent en s'aidant du plan."
+      },
+      {
+        "nom": "Jeu de rôle (Production)",
+        "duree": "20 min",
+        "description": "**Enseignant** : Demande à des binômes de venir jouer la scène sans regarder le tableau. L'un est un touriste perdu, l'autre un habitant qui l'aide.\n**Élèves** : Jouent le dialogue devant la classe."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Se concentrer uniquement sur deux directions (gauche/droite) pour les élèves en difficulté. Le mime est essentiel.",
+      "prolongement": "Créer leur propre plan de quartier et préparer un dialogue à présenter.",
+      "bilan": "(Observer la fluidité de la communication et l'utilisation correcte du vocabulaire de direction.)"
+    }
+  },
+  {
+    "id": "ci-francais-lecture-son-a",
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Lecture",
+      "activite": "Le son [a] – la lettre a",
+      "classe": "CI",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°3",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Lire des syllabes, des mots et de courtes phrases en relation avec son vécu.",
+      "palierDeCompetence": "Identifier et lire les sons et les lettres étudiés.",
+      "objectifApprentissage": "Reconnaître le son [a] et la lettre « a ».",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de reconnaître le son [a] dans des mots dits oralement et de lire la lettre « a » sous ses différentes graphies (a, A).",
+      "contenus": "Le son [a] ; la lettre a (script minuscule et majuscule) ; mots courants : Awa, ami, papa, sac.",
+      "prerequis": "Savoir écouter et répéter un mot ; discriminer des sons à l'oral.",
+      "materiel": "Image d'Awa avec son papa, étiquettes-mots, ardoises, craie, tableau.",
+      "documentation": "Guide de l'enseignant CI – Lecture ; livret de l'élève."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Montre l'image d'Awa qui accueille son papa au retour du marché. Demande : « Qui voyez-vous ? Que dit Awa à son papa ? » Fait répéter la phrase-clé : « Papa a un sac. »\n**Élèves** : Observent l'image, répondent (« C'est Awa et son papa »), répètent la phrase-clé en chœur puis individuellement."
+      },
+      {
+        "nom": "Analyse / Découverte du son",
+        "duree": "10 min",
+        "description": "**Enseignant** : Fait isoler le mot « papa », le fait scander syllabe par syllabe (pa-pa) puis demande le son que l'on entend deux fois. Présente la lettre « a » au tableau (a, A). Propose un jeu : lever la main quand on entend [a] dans : Awa, mouton, sac, lit, ami.\n**Élèves** : Scandent les syllabes, identifient le son [a], lèvent la main pour Awa, sac, ami et la baissent pour mouton et lit."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Écrit la lettre au tableau en script et en majuscule ; fait lire « a – A » et montre les étiquettes « Awa », « papa », « sac » en faisant entourer la lettre a.\n**Élèves** : Lisent la lettre, viennent entourer « a » dans les étiquettes-mots."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "10 min",
+        "description": "**Enseignant** : Dicte des mots ; consigne sur ardoise : dessiner un rond si on entend [a], une croix sinon (ami, bol, papa, riz, Awa). Contrôle les ardoises levées.\n**Élèves** : Écoutent, notent rond ou croix, lèvent leur ardoise et corrigent avec l'enseignant."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre en petit groupe la discrimination auditive avec les prénoms de la classe (Fatou, Mamadou, Aminata…).",
+      "prolongement": "Chercher à la maison trois objets dont le nom contient le son [a].",
+      "bilan": "Grille : reconnaît le son [a] (oui/non) ; reconnaît la lettre a et A (oui/non)."
+    }
+  },
+  {
+    "id": "ci-maths-nombre-5",
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Mathématiques",
+      "sousDomaine": "Activités numériques",
+      "activite": "Le nombre 5",
+      "classe": "CI",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°8",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Résoudre des problèmes relatifs aux nombres entiers naturels de 0 à 20.",
+      "palierDeCompetence": "Dénombrer, lire, écrire et comparer les nombres de 0 à 10.",
+      "objectifApprentissage": "Construire le nombre 5.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de constituer une collection de 5 objets, de lire et d'écrire le chiffre 5.",
+      "contenus": "Le nombre 5 : dénombrement, écriture chiffrée, décomposition (4 + 1, 3 + 2).",
+      "prerequis": "Les nombres de 1 à 4.",
+      "materiel": "Bâtonnets, capsules, cailloux, ardoises, cartes-nombres, tableau.",
+      "documentation": "Guide de mathématiques CI ; livret de l'élève."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Rappel : fait montrer 3 doigts, 4 capsules. Raconte : « Moussa a 4 mangues, sa maman lui en donne 1 de plus. Combien en a-t-il ? »\n**Élèves** : Montrent les quantités demandées ; manipulent des capsules pour représenter les mangues."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "10 min",
+        "description": "**Enseignant** : Fait ajouter 1 capsule à une collection de 4 et fait compter. Introduit le mot « cinq » et le chiffre 5. Fait constituer d'autres collections de 5 (bâtonnets, cailloux) et chercher des décompositions.\n**Élèves** : Comptent 1, 2, 3, 4, 5 ; constituent des collections de 5 ; proposent 4 + 1, 3 + 2, 2 + 3."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Écrit 5 au tableau, montre le sens du tracé ; fait associer la carte-nombre 5 à une collection de 5 objets.\n**Élèves** : Tracent 5 dans l'air puis sur l'ardoise ; disent : « cinq, c'est 4 et encore 1 »."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "10 min",
+        "description": "**Enseignant** : Exercice : colorier 5 fruits sur une rangée de 8 ; écrire 5 sous la bonne collection parmi trois dessins.\n**Élèves** : Réalisent l'exercice individuellement, puis corrigent collectivement."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Manipulation individuelle avec la boîte à compter pour les élèves qui confondent 4 et 5.",
+      "prolongement": "Compter à la maison 5 objets de même sorte (cuillères, chaussures) et les montrer le lendemain.",
+      "bilan": "Nombre d'élèves qui écrivent 5 correctement / constituent une collection de 5 sans erreur."
+    }
+  },
+  {
+    "id": "ci-ddm-parties-du-corps",
+    "enTete": {
+      "discipline": "Découverte du monde",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Découverte du milieu",
+      "activite": "Les parties du corps",
+      "classe": "CI",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°5",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter des comportements favorables à sa santé et à celle des autres.",
+      "palierDeCompetence": "Identifier les parties de son corps et leurs fonctions.",
+      "objectifApprentissage": "Connaître les principales parties du corps humain.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de nommer et de montrer au moins six parties du corps (tête, cou, tronc, bras, mains, jambes, pieds).",
+      "contenus": "Tête, cou, tronc, bras, mains, jambes, pieds ; à quoi ils servent.",
+      "prerequis": "Savoir se désigner soi-même et désigner un camarade.",
+      "materiel": "Grande image d'un enfant, étiquettes-mots, comptine gestuelle.",
+      "documentation": "Guide d'ESVS CI."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Fait chanter une comptine où l'on touche la tête, les épaules, les genoux et les pieds.\n**Élèves** : Chantent en touchant les parties du corps nommées."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "12 min",
+        "description": "**Enseignant** : Montre l'image ; demande de montrer sur soi puis sur l'image la tête, le cou, le tronc, les bras, les mains, les jambes, les pieds. Pose la question : « Avec quoi marches-tu ? Avec quoi manges-tu ? »\n**Élèves** : Montrent sur eux-mêmes et sur l'image, répondent : « Je marche avec mes jambes et mes pieds. Je mange avec ma main. »"
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Récapitule en plaçant les étiquettes-mots sur l'image et fait répéter : « Mon corps a une tête, un tronc, deux bras et deux jambes. »\n**Élèves** : Répètent la phrase-synthèse et viennent placer quelques étiquettes."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "8 min",
+        "description": "**Enseignant** : Jeu « Jacques a dit » : « Jacques a dit : touchez votre cou… vos pieds… » Observe les erreurs.\n**Élèves** : Exécutent les consignes ; ceux qui se trompent rejoignent un petit atelier de reprise."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre l'identification des parties du corps avec un pantin articulé en carton.",
+      "prolongement": "Dessiner un bonhomme à la maison avec toutes les parties du corps vues en classe.",
+      "bilan": "Liste des élèves qui ne nomment pas encore au moins six parties du corps."
+    }
+  },
+  {
+    "id": "ci-eps-jeu-epervier",
+    "enTete": {
+      "discipline": "Éducation Physique et Sportive",
+      "domaine": "Éducation Physique, Sportive et Artistique (EPSA)",
+      "sousDomaine": "Jeux traditionnels",
+      "activite": "Jeu de poursuite : l'épervier et les poussins",
+      "classe": "CI",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°6",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Réaliser des actions motrices variées en respectant des règles de sécurité et de jeu.",
+      "palierDeCompetence": "Courir, esquiver et respecter une règle simple de jeu.",
+      "objectifApprentissage": "Développer la vitesse de course et l'esquive.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de courir d'un camp à l'autre en évitant d'être touché par l'épervier, en respectant le signal de départ.",
+      "contenus": "Course, esquive, réaction au signal, respect des limites du terrain.",
+      "prerequis": "Savoir courir en ligne droite ; connaître le coup de sifflet de départ.",
+      "materiel": "Cour de récréation, plots ou cailloux pour délimiter deux camps, sifflet, foulards.",
+      "documentation": "Guide d'EPS CI."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en train",
+        "duree": "7 min",
+        "description": "**Enseignant** : Fait trottiner en cercle, puis exécuter des mouvements d'échauffement (rotation des bras, des chevilles, petits sauts).\n**Élèves** : Trottinent et imitent les mouvements de l'enseignant."
+      },
+      {
+        "nom": "Corps de séance – jeu",
+        "duree": "15 min",
+        "description": "**Enseignant** : Explique la règle : les poussins traversent le terrain au signal ; l'épervier touche les poussins, qui deviennent éperviers à leur tour. Fait jouer plusieurs manches en changeant l'épervier.\n**Élèves** : Jouent en respectant le signal et les limites ; les poussins touchés deviennent éperviers."
+      },
+      {
+        "nom": "Retour au calme",
+        "duree": "5 min",
+        "description": "**Enseignant** : Fait marcher lentement en respirant profondément ; pose la question : « Qu'avez-vous fait pour ne pas être touchés ? »\n**Élèves** : Marchent, respirent et répondent : « J'ai couru vite », « J'ai changé de direction »."
+      },
+      {
+        "nom": "Bilan / Hygiène",
+        "duree": "3 min",
+        "description": "**Enseignant** : Rappelle de se laver les mains et de boire de l'eau ; félicite les élèves qui ont respecté les règles.\n**Élèves** : Se lavent les mains, boivent et rangent le matériel."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Proposer un terrain plus court aux élèves qui sont souvent touchés.",
+      "prolongement": "Jouer au même jeu à la récréation avec des camarades d'autres classes.",
+      "bilan": "Respect du signal et des limites ; capacité à esquiver ; comportement fair-play."
+    }
+  },
+  {
+    "id": "ci-arabe-harf-al-ba",
+    "enTete": {
+      "discipline": "Arabe",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "القراءة",
+      "activite": "حرف الباء",
+      "classe": "CI",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°4",
+      "langue": "ar"
+    },
+    "elements": {
+      "competenceDeBase": "يقرأ التلميذ حروفاً وكلمات وجملاً قصيرة مرتبطة بحياته اليومية.",
+      "palierDeCompetence": "يتعرف التلميذ على الحروف الهجائية ويقرؤها مع الحركات.",
+      "objectifApprentissage": "التعرف على حرف الباء وقراءته مع الحركات الثلاث.",
+      "objectifSeance": "في نهاية الحصة يكون التلميذ قادراً على تمييز صوت الباء في كلمات مسموعة وقراءة بَ – بُ – بِ.",
+      "contenus": "حرف الباء مفرداً وفي أول الكلمة ووسطها وآخرها؛ كلمات: باب، بطة، كتاب.",
+      "prerequis": "معرفة الحركات: الفتحة والضمة والكسرة.",
+      "materiel": "صورة باب، بطاقات الكلمات، السبورة، الألواح.",
+      "documentation": "دليل المعلم للغة العربية – السنة الأولى."
+    },
+    "deroulement": [
+      {
+        "nom": "التمهيد",
+        "duree": "5 د",
+        "description": "**المعلم** : يعرض صورة باب المدرسة ويسأل: ما هذا؟ يكرر الكلمة: باب.\n**التلاميذ** : ينظرون إلى الصورة ويجيبون: هذا باب، ويكررون الكلمة."
+      },
+      {
+        "nom": "العرض والتحليل",
+        "duree": "12 د",
+        "description": "**المعلم** : يكتب كلمة «باب» على السبورة، ويبرز حرف الباء، ثم يقرأ بَ – بُ – بِ ويطلب التكرار. يعرض بطاقات: بطة، كتاب، عنب.\n**التلاميذ** : يكررون الأصوات، ويستخرجون حرف الباء من الكلمات المعروضة."
+      },
+      {
+        "nom": "التلخيص",
+        "duree": "5 د",
+        "description": "**المعلم** : يكتب الحرف في أشكاله (بـ، ـبـ، ـب، ب) ويقرأ مع التلاميذ.\n**التلاميذ** : يقرؤون الحرف بأشكاله ويرسمونه في الهواء ثم على الألواح."
+      },
+      {
+        "nom": "التقويم",
+        "duree": "8 د",
+        "description": "**المعلم** : يملي أصواتاً: بَ، بُ، بِ، ويطلب كتابتها على الألواح ثم يصحح.\n**التلاميذ** : يكتبون على الألواح ويرفعونها للتصحيح الجماعي."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "إعادة التمييز السمعي مع مجموعة صغيرة باستعمال أسماء مألوفة.",
+      "prolongement": "البحث في البيت عن ثلاث كلمات فيها حرف الباء.",
+      "bilan": "عدد التلاميذ الذين يقرؤون بَ – بُ – بِ بدون خطأ."
+    }
+  },
+  {
+    "id": "cp-francais-lecture-son-ou",
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Lecture",
+      "activite": "Le son [u] – « ou »",
+      "classe": "CP",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°12",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Lire des syllabes, des mots et de courtes phrases en relation avec son vécu.",
+      "palierDeCompetence": "Lire des syllabes et des mots comportant des sons complexes.",
+      "objectifApprentissage": "Lire le son [u] écrit « ou ».",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de lire des syllabes et des mots contenant « ou » (mouton, poule, Moussa, boubou).",
+      "contenus": "Graphie « ou » ; syllabes mou, pou, bou, lou ; mots du vécu.",
+      "prerequis": "Lecture des voyelles et des consonnes m, p, b, l, s.",
+      "materiel": "Image d'un mouton de Tabaski, étiquettes syllabes et mots, ardoises.",
+      "documentation": "Guide de l'enseignant CP – Lecture."
+    },
+    "deroulement": [
+      {
+        "nom": "Révision / Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Fait lire quelques syllabes connues (ma, pi, la, bo). Montre l'image du mouton de Moussa pour la Tabaski et fait produire la phrase : « Moussa a un mouton. »\n**Élèves** : Lisent les syllabes ; décrivent l'image et répètent la phrase-clé."
+      },
+      {
+        "nom": "Analyse / Découverte",
+        "duree": "10 min",
+        "description": "**Enseignant** : Isole « mouton », fait chercher le son commun avec « Moussa » ; écrit « ou » et explique que deux lettres font un seul son. Fait combiner m + ou, p + ou, b + ou, l + ou.\n**Élèves** : Trouvent le son [u] ; lisent mou, pou, bou, lou ; proposent d'autres mots (poule, boubou)."
+      },
+      {
+        "nom": "Lecture",
+        "duree": "8 min",
+        "description": "**Enseignant** : Écrit au tableau les mots : mouton, poule, boubou, Moussa, la soupe ; fait lire individuellement en variant l'ordre.\n**Élèves** : Lisent à haute voix, d'abord les plus avancés puis les autres."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "7 min",
+        "description": "**Enseignant** : Sur l'ardoise : écrire la syllabe dictée (mou, pou, lou) ; entourer « ou » dans trois mots écrits au tableau.\n**Élèves** : Écrivent les syllabes, entourent « ou » et corrigent."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Travail en atelier avec les lettres mobiles pour reconstituer mou, pou, bou.",
+      "prolongement": "Lire à la maison les mots du jour à un parent et rapporter un mot nouveau contenant « ou ».",
+      "bilan": "Pourcentage d'élèves lisant correctement 4 mots sur 5."
+    }
+  },
+  {
+    "id": "cp-maths-addition-sans-retenue",
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Mathématiques",
+      "sousDomaine": "Activités numériques",
+      "activite": "L'addition sans retenue",
+      "classe": "CP",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°15",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Résoudre des problèmes relatifs aux nombres entiers naturels de 0 à 100.",
+      "palierDeCompetence": "Effectuer des additions de nombres inférieurs à 100.",
+      "objectifApprentissage": "Additionner deux nombres de deux chiffres sans retenue.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de poser et d'effectuer en colonnes une addition de deux nombres à deux chiffres sans retenue.",
+      "contenus": "Unités et dizaines ; addition posée en colonnes ; vocabulaire : somme, plus.",
+      "prerequis": "Numération jusqu'à 99 ; addition de nombres à un chiffre.",
+      "materiel": "Fagots de 10 bâtonnets et bâtonnets isolés, tableau des dizaines et unités, ardoises.",
+      "documentation": "Guide de mathématiques CP."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Calcul mental : 3 + 4, 5 + 2, 20 + 10. Problème : « Fatou a ramassé 23 coquillages à la plage de Yoff, Aminata en a ramassé 14. Combien en ont-elles ensemble ? »\n**Élèves** : Répondent au calcul mental ; reformulent le problème."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "10 min",
+        "description": "**Enseignant** : Fait représenter 23 (2 fagots, 3 bâtonnets) et 14 (1 fagot, 4 bâtonnets), puis réunir les unités puis les dizaines. Note les résultats dans le tableau D/U.\n**Élèves** : Manipulent par groupes, trouvent 3 dizaines et 7 unités, soit 37."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Pose l'addition en colonnes au tableau et formule la règle : on aligne les unités sous les unités, les dizaines sous les dizaines, on commence par les unités.\n**Élèves** : Répètent la règle et effectuent l'opération avec l'enseignant."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "10 min",
+        "description": "**Enseignant** : Exercice : 32 + 15 ; 41 + 26 ; 54 + 33 ; petit problème avec des mangues.\n**Élèves** : Effectuent sur l'ardoise puis dans le cahier ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Revenir à la manipulation des fagots pour les élèves qui ne placent pas bien les chiffres.",
+      "prolongement": "Résoudre deux additions à la maison et inventer un petit problème avec le marché.",
+      "bilan": "Taux de réussite aux trois additions ; erreurs de position relevées."
+    }
+  },
+  {
+    "id": "cp-ddm-hygiene-des-mains",
+    "enTete": {
+      "discipline": "Découverte du monde",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Éducation à la santé",
+      "activite": "Le lavage des mains",
+      "classe": "CP",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°9",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter des comportements favorables à sa santé et à celle des autres.",
+      "palierDeCompetence": "Pratiquer les règles d'hygiène corporelle.",
+      "objectifApprentissage": "Savoir quand et comment se laver les mains.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de citer trois moments où l'on doit se laver les mains et de réaliser correctement le lavage au savon.",
+      "contenus": "Moments clés : avant de manger, après les toilettes, après avoir joué ; étapes du lavage au savon.",
+      "prerequis": "Connaître les parties de la main.",
+      "materiel": "Bouilloire ou dispositif de lavage des mains, savon, serviette propre, images-séquences.",
+      "documentation": "Guide d'ESVS CP ; affiches de santé scolaire."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Raconte : « Mamadou a joué au ballon, puis il a mangé son beignet sans se laver les mains. Le soir, il a mal au ventre. » Demande : « Pourquoi Mamadou a-t-il mal au ventre ? »\n**Élèves** : Émettent des hypothèses : « Ses mains étaient sales », « Il y avait des microbes »."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "10 min",
+        "description": "**Enseignant** : Montre les images-séquences ; fait dire quand il faut se laver les mains ; fait remettre dans l'ordre les étapes : mouiller, savonner, frotter, rincer, sécher.\n**Élèves** : Citent les moments, ordonnent les images par groupes et présentent leur ordre."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Formule avec les élèves la règle : « Je me lave les mains avec de l'eau et du savon avant de manger et après les toilettes. »\n**Élèves** : Répètent la règle."
+      },
+      {
+        "nom": "Évaluation / Pratique",
+        "duree": "10 min",
+        "description": "**Enseignant** : Fait passer quelques élèves au dispositif de lavage et fait observer les étapes par les camarades.\n**Élèves** : Pratiquent le lavage ; les observateurs vérifient les étapes."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprise individuelle des étapes avec les images pour les élèves qui en oublient.",
+      "prolongement": "Montrer à un petit frère ou une petite sœur comment se laver les mains.",
+      "bilan": "Observation : élèves qui respectent les étapes à la récréation dans la semaine."
+    }
+  },
+  {
+    "id": "cp-arts-dessin-ma-maison",
+    "enTete": {
+      "discipline": "Arts plastiques",
+      "domaine": "Éducation Physique, Sportive et Artistique (EPSA)",
+      "sousDomaine": "Dessin",
+      "activite": "Dessiner ma maison",
+      "classe": "CP",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°7",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Produire des œuvres plastiques en utilisant des techniques variées.",
+      "palierDeCompetence": "Représenter des éléments de son environnement par le dessin.",
+      "objectifApprentissage": "Dessiner sa maison et son environnement proche.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de dessiner une maison avec ses éléments principaux (murs, toit, porte, fenêtres) et un élément de son environnement.",
+      "contenus": "Formes simples (carré, rectangle, triangle) ; occupation de la feuille ; coloriage.",
+      "prerequis": "Tracer des formes géométriques simples.",
+      "materiel": "Feuilles de dessin, crayons de couleur, images de cases et de maisons du Sénégal.",
+      "documentation": "Guide d'arts plastiques CP."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Montre des images de maisons : case au toit de paille, maison en dur au toit de tôle, immeuble. Demande : « Comment est ta maison ? »\n**Élèves** : Décrivent leur maison : couleur, toit, arbre devant, etc."
+      },
+      {
+        "nom": "Analyse / Démonstration",
+        "duree": "7 min",
+        "description": "**Enseignant** : Montre comment décomposer une maison en formes simples (rectangle pour les murs, triangle pour le toit) et comment occuper toute la feuille.\n**Élèves** : Observent et nomment les formes utilisées."
+      },
+      {
+        "nom": "Production",
+        "duree": "13 min",
+        "description": "**Enseignant** : Circule, encourage, aide à agrandir les dessins trop petits, rappelle d'ajouter un élément de l'environnement (arbre, puits, mouton).\n**Élèves** : Dessinent puis colorient leur maison."
+      },
+      {
+        "nom": "Présentation / Appréciation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Affiche quelques dessins ; fait dire ce qui est réussi.\n**Élèves** : Présentent leur dessin et apprécient ceux des camarades."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Proposer un gabarit de formes aux élèves qui ont des difficultés de tracé.",
+      "prolongement": "Dessiner la maison d'un grand-parent au village.",
+      "bilan": "Critères : maison reconnaissable, feuille bien occupée, coloriage soigné."
+    }
+  },
+  {
+    "id": "cp-francais-oral-se-presenter",
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Communication orale",
+      "activite": "Se présenter",
+      "classe": "CP",
+      "duree": "30 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°2",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Communiquer oralement dans des situations de la vie courante.",
+      "palierDeCompetence": "Échanger des informations simples sur soi.",
+      "objectifApprentissage": "Savoir se présenter.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de dire son prénom, son nom, son âge et le nom de son quartier ou village en phrases correctes.",
+      "contenus": "Structures : Je m'appelle… ; J'ai … ans ; J'habite à …",
+      "prerequis": "Connaître son prénom et son nom.",
+      "materiel": "Marionnettes, images d'enfants, micro factice.",
+      "documentation": "Guide de communication orale CP."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Fait parler deux marionnettes : « Bonjour, je m'appelle Ousmane Diallo. J'ai six ans. J'habite à Keur Massar. »\n**Élèves** : Écoutent puis disent ce qu'ils ont retenu."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "10 min",
+        "description": "**Enseignant** : Fait répéter chaque structure ; interroge : « Comment t'appelles-tu ? Quel âge as-tu ? Où habites-tu ? »\n**Élèves** : Répondent par des phrases complètes."
+      },
+      {
+        "nom": "Jeux de rôle",
+        "duree": "10 min",
+        "description": "**Enseignant** : Organise des échanges par deux avec le micro factice : un élève interroge, l'autre se présente.\n**Élèves** : Jouent les dialogues devant la classe."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Désigne cinq élèves qui se présentent seuls ; note les phrases incorrectes.\n**Élèves** : Se présentent sans aide."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprise en petit groupe avec la marionnette pour les élèves timides.",
+      "prolongement": "Se présenter à la maison devant la famille et apprendre l'adresse de l'école.",
+      "bilan": "Élèves capables d'utiliser les trois structures sans aide."
+    }
+  },
+  {
+    "id": "ce1-francais-nom-commun-nom-propre",
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Grammaire",
+      "activite": "Le nom commun et le nom propre",
+      "classe": "CE1",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°6",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Produire des textes courts en respectant les règles de fonctionnement de la langue.",
+      "palierDeCompetence": "Identifier les classes de mots dans une phrase simple.",
+      "objectifApprentissage": "Distinguer le nom commun du nom propre.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de classer des noms en noms communs et noms propres et d'écrire les noms propres avec une majuscule.",
+      "contenus": "Nom commun ; nom propre (personnes, villes, pays, fleuves) ; majuscule.",
+      "prerequis": "Reconnaître un nom dans une phrase.",
+      "materiel": "Texte court au tableau, étiquettes-mots, ardoises.",
+      "documentation": "Guide de grammaire CE1 ; manuel de français."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Écrit le texte : « Aminata habite à Kaolack. Elle va au marché avec sa tante. Elle achète du poisson et des oignons. »\n**Élèves** : Lisent le texte et répondent aux questions de compréhension."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "15 min",
+        "description": "**Enseignant** : Fait relever les noms du texte ; demande de les classer en deux groupes et de justifier ; attire l'attention sur la majuscule.\n**Élèves** : Relèvent : Aminata, Kaolack, marché, tante, poisson, oignons ; classent et justifient."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Formule la règle : « Le nom propre désigne une personne, une ville, un pays… précis ; il commence par une majuscule. Le nom commun désigne une chose, un animal, une personne de façon générale. »\n**Élèves** : Répètent la règle et donnent d'autres exemples (Sénégal, Thiès, fleuve Gambie / chèvre, table)."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Exercice : souligner en rouge les noms propres et en bleu les noms communs dans cinq phrases ; recopier deux noms propres écrits sans majuscule.\n**Élèves** : Font l'exercice individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Jeu de tri d'étiquettes en petit groupe pour les élèves en difficulté.",
+      "prolongement": "Écrire cinq noms propres de membres de sa famille et de son quartier.",
+      "bilan": "Taux de réussite au classement ; emploi de la majuscule."
+    }
+  },
+  {
+    "id": "ce1-maths-soustraction-avec-retenue",
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Mathématiques",
+      "sousDomaine": "Activités numériques",
+      "activite": "La soustraction avec retenue",
+      "classe": "CE1",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°14",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Résoudre des problèmes relatifs aux nombres entiers naturels de 0 à 999.",
+      "palierDeCompetence": "Effectuer les quatre opérations sur les nombres entiers.",
+      "objectifApprentissage": "Effectuer une soustraction avec retenue.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de poser et d'effectuer une soustraction de nombres à deux chiffres avec retenue.",
+      "contenus": "Échange d'une dizaine contre dix unités ; technique de la retenue.",
+      "prerequis": "Soustraction sans retenue ; décomposition en dizaines et unités.",
+      "materiel": "Fagots de bâtonnets, tableau D/U, ardoises.",
+      "documentation": "Guide de mathématiques CE1."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Problème : « Ousmane a 52 FCFA en pièces de 10 F et de 1 F. Il achète un bonbon de 27 F. Combien lui reste-t-il ? » Rappel : 48 − 23.\n**Élèves** : Calculent 48 − 23 ; reformulent le problème."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Fait représenter 52 avec des fagots ; demande comment enlever 7 unités alors qu'il n'y en a que 2 ; guide l'échange d'une dizaine contre 10 unités.\n**Élèves** : Défont un fagot, obtiennent 4 dizaines et 12 unités, enlèvent 7 unités puis 2 dizaines : trouvent 25."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Pose l'opération en colonnes et montre la retenue ; fait verbaliser : « 2 moins 7, impossible ; je prends une dizaine… »\n**Élèves** : Verbalisent la technique avec l'enseignant."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Exercices : 63 − 28 ; 71 − 45 ; 90 − 36 ; un problème de monnaie.\n**Élèves** : Effectuent individuellement ; correction et explication des erreurs."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre la manipulation avec les pièces de monnaie factices pour les élèves en difficulté.",
+      "prolongement": "Trois soustractions avec retenue et un problème sur les achats au marché.",
+      "bilan": "Repérer les élèves qui soustraient le petit chiffre du grand (erreur classique)."
+    }
+  },
+  {
+    "id": "ce1-ist-besoins-des-plantes",
+    "enTete": {
+      "discipline": "Initiation Scientifique et Technologique (IST)",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Sciences de la vie",
+      "activite": "Les besoins des plantes",
+      "classe": "CE1",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°10",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter une démarche scientifique pour comprendre son environnement.",
+      "palierDeCompetence": "Identifier les conditions de vie des êtres vivants.",
+      "objectifApprentissage": "Découvrir les besoins des plantes vertes.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de citer les besoins d'une plante (eau, lumière, air, terre) à partir d'une expérience.",
+      "contenus": "Besoins des plantes ; démarche expérimentale : hypothèse, expérience, observation, conclusion.",
+      "prerequis": "Savoir qu'une plante est un être vivant.",
+      "materiel": "Quatre pots avec des plants de mil ou de niébé semés deux semaines avant (avec eau/sans eau, à la lumière/dans un carton), fiche d'observation.",
+      "documentation": "Guide d'IST CE1."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Pose la question : « Le jardin de l'école a des plantes qui sèchent. Pourquoi ? Que faut-il à une plante pour vivre ? »\n**Élèves** : Émettent des hypothèses : eau, soleil, terre, engrais."
+      },
+      {
+        "nom": "Analyse / Observation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Présente les quatre pots préparés ; fait observer et comparer : taille, couleur des feuilles. Fait compléter la fiche d'observation par groupe.\n**Élèves** : Observent, comparent et notent : sans eau la plante sèche, dans le noir elle jaunit."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Conduit la conclusion : « Pour vivre et grandir, une plante verte a besoin d'eau, de lumière, d'air et d'une terre nourricière. »\n**Élèves** : Formulent puis recopient la conclusion."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "12 min",
+        "description": "**Enseignant** : Exercice : associer chaque situation (pot oublié dans un placard, pot non arrosé) à ce qui manque à la plante.\n**Élèves** : Répondent individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Refaire l'observation des pots en petit groupe avec des questions guidées.",
+      "prolongement": "Semer des graines de haricot à la maison et observer leur levée pendant une semaine.",
+      "bilan": "Les élèves distinguent-ils hypothèse et observation ? Nombre de besoins cités."
+    }
+  },
+  {
+    "id": "ce1-eps-course-de-relais",
+    "enTete": {
+      "discipline": "Éducation Physique et Sportive",
+      "domaine": "Éducation Physique, Sportive et Artistique (EPSA)",
+      "sousDomaine": "Activités athlétiques",
+      "activite": "La course de relais",
+      "classe": "CE1",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°11",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Réaliser des actions motrices variées en respectant des règles de sécurité et de jeu.",
+      "palierDeCompetence": "Coordonner ses actions avec celles de ses partenaires.",
+      "objectifApprentissage": "Transmettre le témoin en course de relais.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de recevoir et de transmettre le témoin sans le faire tomber, dans la zone prévue.",
+      "contenus": "Course de vitesse, transmission du témoin, zone de passage, esprit d'équipe.",
+      "prerequis": "Course de vitesse en ligne droite.",
+      "materiel": "Témoins (bâtons de 30 cm), plots, sifflet, terrain de 40 m.",
+      "documentation": "Guide d'EPS CE1."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en train",
+        "duree": "8 min",
+        "description": "**Enseignant** : Footing léger, montées de genoux, talons-fesses, étirements.\n**Élèves** : Exécutent les exercices d'échauffement."
+      },
+      {
+        "nom": "Corps de séance – apprentissage",
+        "duree": "12 min",
+        "description": "**Enseignant** : Montre la transmission main droite → main gauche, à l'arrêt puis en marchant puis en trottinant.\n**Élèves** : S'exercent par deux à donner et recevoir le témoin."
+      },
+      {
+        "nom": "Corps de séance – compétition",
+        "duree": "12 min",
+        "description": "**Enseignant** : Organise des relais par équipes de quatre ; fait respecter la zone de passage.\n**Élèves** : Courent le relais, encouragent leur équipe."
+      },
+      {
+        "nom": "Retour au calme / Bilan",
+        "duree": "8 min",
+        "description": "**Enseignant** : Marche, respiration ; demande : « Pourquoi certaines équipes ont-elles perdu du temps ? »\n**Élèves** : Analysent : témoin tombé, départ trop tôt ; boivent et se lavent les mains."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Exercices de transmission à l'arrêt pour les élèves qui laissent tomber le témoin.",
+      "prolongement": "Organiser un relais avec ses camarades du quartier.",
+      "bilan": "Qualité de la transmission ; respect de la zone ; esprit d'équipe."
+    }
+  },
+  {
+    "id": "ce1-vivre-ensemble-politesse",
+    "enTete": {
+      "discipline": "Vivre ensemble / Éducation civique",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Éducation civique",
+      "activite": "La politesse à l'école et à la maison",
+      "classe": "CE1",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°3",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter des comportements civiques et citoyens dans son milieu de vie.",
+      "palierDeCompetence": "Respecter les règles de vie en communauté.",
+      "objectifApprentissage": "Pratiquer les règles de politesse.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable d'utiliser les formules de politesse adaptées (salutation, remerciement, excuse, demande) dans des situations de la vie courante.",
+      "contenus": "Formules : bonjour, s'il vous plaît, merci, pardon ; respect des aînés (valeurs de la teranga).",
+      "prerequis": "Connaître les salutations usuelles en langue nationale et en français.",
+      "materiel": "Images de situations, saynètes préparées.",
+      "documentation": "Guide d'éducation civique CE1."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Présente une image : un enfant entre dans la boutique sans saluer et réclame du pain. Demande : « Que penses-tu de cet enfant ? »\n**Élèves** : Réagissent : « Il n'est pas poli », « Il devait dire bonjour »."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "15 min",
+        "description": "**Enseignant** : Distribue des situations par groupes (recevoir un cadeau, bousculer quelqu'un, demander un crayon) ; demande la formule qui convient.\n**Élèves** : Discutent en groupe et proposent les formules adaptées."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "7 min",
+        "description": "**Enseignant** : Récapitule : saluer, dire s'il vous plaît, merci, pardon ; respecter les aînés. Relie aux valeurs sénégalaises de respect et de teranga.\n**Élèves** : Énoncent la règle de vie et la recopient."
+      },
+      {
+        "nom": "Évaluation / Jeux de rôle",
+        "duree": "13 min",
+        "description": "**Enseignant** : Fait jouer des saynètes ; la classe vérifie l'emploi des formules.\n**Élèves** : Jouent les saynètes et évaluent celles des camarades."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre les saynètes avec les élèves qui oublient les formules.",
+      "prolongement": "Noter à la maison les formules de politesse employées dans la famille, en français et en langue nationale.",
+      "bilan": "Observation des comportements de politesse en classe durant la semaine."
+    }
+  },
+  {
+    "id": "ce2-francais-present-premier-groupe",
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Conjugaison",
+      "activite": "Le présent de l'indicatif des verbes du 1er groupe",
+      "classe": "CE2",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°9",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Produire des textes en respectant les règles de fonctionnement de la langue.",
+      "palierDeCompetence": "Conjuguer les verbes usuels aux temps simples de l'indicatif.",
+      "objectifApprentissage": "Conjuguer les verbes du 1er groupe au présent de l'indicatif.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de conjuguer au présent un verbe du 1er groupe à toutes les personnes et d'en écrire correctement les terminaisons.",
+      "contenus": "Terminaisons -e, -es, -e, -ons, -ez, -ent ; pronoms personnels.",
+      "prerequis": "Reconnaître le verbe et son infinitif ; pronoms personnels sujets.",
+      "materiel": "Texte au tableau, tableau de conjugaison, ardoises.",
+      "documentation": "Manuel de français CE2 ; guide de conjugaison."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Écrit : « Chaque matin, Fatou balaie la cour. Ses frères puisent de l'eau. Nous arrosons le jardin. Vous lavez les bols. »\n**Élèves** : Lisent et relèvent les verbes et leurs sujets."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "15 min",
+        "description": "**Enseignant** : Fait donner l'infinitif des verbes (balayer, puiser, arroser, laver) et constater qu'ils finissent par -er ; fait conjuguer « arroser » à toutes les personnes et souligner les terminaisons.\n**Élèves** : Conjuguent oralement puis par écrit ; repèrent les terminaisons."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Formule la règle et affiche le tableau des terminaisons : je -e, tu -es, il/elle -e, nous -ons, vous -ez, ils/elles -ent.\n**Élèves** : Récitent les terminaisons et les recopient."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Exercice : conjuguer « chanter » et « jouer » au présent ; compléter des phrases avec la bonne terminaison.\n**Élèves** : Font l'exercice ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Utiliser un tableau à trous en petit groupe pour mémoriser les terminaisons.",
+      "prolongement": "Écrire trois phrases au présent sur ses activités à la maison.",
+      "bilan": "Erreurs fréquentes relevées (-ent oublié, confusion -es/-e)."
+    }
+  },
+  {
+    "id": "ce2-maths-monnaie-franc-cfa",
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Mathématiques",
+      "sousDomaine": "Activités de mesure",
+      "activite": "La monnaie : le franc CFA",
+      "classe": "CE2",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°16",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Résoudre des problèmes relatifs aux mesures de grandeurs.",
+      "palierDeCompetence": "Utiliser la monnaie dans des situations d'achat et de vente.",
+      "objectifApprentissage": "Calculer une somme et rendre la monnaie en francs CFA.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de composer une somme avec des pièces et des billets et de calculer la monnaie à rendre lors d'un achat.",
+      "contenus": "Pièces (5, 10, 25, 50, 100, 200, 250, 500 F) et billets (1 000, 2 000, 5 000, 10 000 F) ; composition d'une somme ; monnaie à rendre.",
+      "prerequis": "Addition et soustraction des nombres jusqu'à 10 000.",
+      "materiel": "Fausse monnaie (pièces et billets imprimés), étiquettes de prix, coin « boutique ».",
+      "documentation": "Guide de mathématiques CE2."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Raconte : « Awa va à la boutique de Modou avec un billet de 2 000 F. Elle achète un pain à 175 F et un sachet de lait à 500 F. »\n**Élèves** : Écoutent, reformulent la situation et nomment les pièces et billets présentés."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Organise la boutique de classe : par groupes, composer une somme donnée de plusieurs façons, puis calculer le total d'un achat et la monnaie à rendre.\n**Élèves** : Composent 675 F (500 + 100 + 50 + 25), calculent 2 000 − 675 = 1 325 F."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Formule : « Pour trouver la monnaie à rendre, on soustrait le prix total de la somme donnée. » Rappelle la méthode du rendu par complément.\n**Élèves** : Reformulent et notent la méthode."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Deux problèmes d'achat au marché de Sandaga avec monnaie à rendre.\n**Élèves** : Résolvent individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Rejouer la boutique en petit groupe avec des sommes plus faibles.",
+      "prolongement": "Relever le prix de trois produits à la boutique du quartier et calculer leur total.",
+      "bilan": "Justesse des calculs ; capacité à composer une somme de plusieurs façons."
+    }
+  },
+  {
+    "id": "ce2-geographie-points-cardinaux",
+    "enTete": {
+      "discipline": "Géographie",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Géographie du Sénégal",
+      "activite": "Les points cardinaux",
+      "classe": "CE2",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°5",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Se repérer dans l'espace et comprendre l'organisation de son environnement.",
+      "palierDeCompetence": "S'orienter à l'aide des points cardinaux.",
+      "objectifApprentissage": "Connaître les quatre points cardinaux.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de nommer les quatre points cardinaux, de les situer dans la cour à partir du lever du soleil et de les placer sur une carte.",
+      "contenus": "Nord, Sud, Est, Ouest ; orientation par le soleil ; rose des vents.",
+      "prerequis": "Notions de gauche/droite, devant/derrière.",
+      "materiel": "Cour de l'école, boussole si disponible, carte du Sénégal, rose des vents en carton.",
+      "documentation": "Guide de géographie CE2 ; atlas du Sénégal."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Demande : « Où se lève le soleil le matin ? Où se couche-t-il ? »\n**Élèves** : Répondent en montrant la direction."
+      },
+      {
+        "nom": "Analyse / Observation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Dans la cour : fait tendre le bras droit vers le lever du soleil (Est) ; en déduit l'Ouest dans le dos, le Nord devant, le Sud derrière. Montre la boussole.\n**Élèves** : Se placent, nomment les directions et repèrent des bâtiments au Nord, au Sud…"
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : En classe, construit la rose des vents ; fait placer les points cardinaux sur la carte du Sénégal (Saint-Louis au Nord, Ziguinchor au Sud, Dakar à l'Ouest, Tambacounda à l'Est).\n**Élèves** : Complètent la rose des vents et localisent les villes."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "12 min",
+        "description": "**Enseignant** : Exercice : compléter une rose des vents ; dire dans quelle direction se trouve une ville par rapport à Kaolack.\n**Élèves** : Répondent par écrit ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Refaire l'orientation dans la cour avec les élèves en difficulté.",
+      "prolongement": "Repérer à la maison où se lève le soleil et dessiner le plan de sa chambre avec les points cardinaux.",
+      "bilan": "Placement correct des 4 points cardinaux ; localisation des villes."
+    }
+  },
+  {
+    "id": "ce2-edd-gestion-des-ordures",
+    "enTete": {
+      "discipline": "Vivre ensemble / Éducation civique",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Éducation au développement durable (EDD)",
+      "activite": "La gestion des ordures à l'école",
+      "classe": "CE2",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°18",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter des comportements responsables vis-à-vis de l'environnement.",
+      "palierDeCompetence": "Participer à la protection de son cadre de vie.",
+      "objectifApprentissage": "Trier et éliminer correctement les déchets.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de distinguer les déchets biodégradables des non biodégradables et de proposer des gestes pour garder l'école propre.",
+      "contenus": "Déchets biodégradables / non biodégradables ; tri ; dangers des sachets plastiques ; set setal.",
+      "prerequis": "Notions de propreté et d'hygiène.",
+      "materiel": "Sac de déchets propres (épluchures, sachets plastiques, papiers, boîtes de conserve), deux poubelles, images de dépôts sauvages.",
+      "documentation": "Guide d'ESVS CE2 ; documents sur le set setal."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Montre une image d'un dépôt d'ordures près d'une école et la cour après la récréation. Demande : « Quels problèmes cela pose-t-il ? »\n**Élèves** : Citent : mauvaises odeurs, mouches, maladies, moutons qui avalent des sachets."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Vide le sac de déchets propres ; demande de les trier par groupes en deux tas : ce qui pourrit vite / ce qui reste longtemps.\n**Élèves** : Trient et justifient : épluchures et papiers pourrissent, sachets et boîtes restent."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "7 min",
+        "description": "**Enseignant** : Formule : « Je jette les déchets dans la poubelle, je trie les déchets, je réduis l'usage des sachets plastiques. » Évoque le set setal.\n**Élèves** : Formulent les engagements de la classe."
+      },
+      {
+        "nom": "Évaluation / Projet",
+        "duree": "13 min",
+        "description": "**Enseignant** : Propose de rédiger une charte de propreté et d'organiser un set setal de la cour.\n**Élèves** : Rédigent la charte par groupes et désignent des responsables."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Jeu de tri avec des images pour les élèves qui confondent les catégories.",
+      "prolongement": "Observer les déchets produits à la maison en une journée et proposer une solution.",
+      "bilan": "Qualité du tri ; propreté de la cour dans les jours suivants."
+    }
+  },
+  {
+    "id": "cm1-francais-lettre-amicale",
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Production d'écrits",
+      "activite": "Écrire une lettre amicale",
+      "classe": "CM1",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°13",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Produire des textes variés adaptés à une situation de communication.",
+      "palierDeCompetence": "Produire un texte respectant les caractéristiques d'un type d'écrit.",
+      "objectifApprentissage": "Rédiger une lettre amicale.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de rédiger une lettre amicale d'au moins huit lignes respectant la présentation (lieu, date, formule d'appel, corps, formule finale, signature).",
+      "contenus": "Structure de la lettre ; registre familier ; ponctuation.",
+      "prerequis": "Écrire des phrases correctes ; conjugaison au présent et au passé composé.",
+      "materiel": "Modèle de lettre agrandi, enveloppe, cahier de brouillon.",
+      "documentation": "Manuel de français CM1 ; guide de production d'écrits."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Lit une lettre d'Ibrahima, parti à Ziguinchor, à son ami Pape resté à Dakar. Demande : « Qui écrit ? À qui ? Pourquoi ? »\n**Élèves** : Répondent aux questions de compréhension."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "12 min",
+        "description": "**Enseignant** : Fait repérer les parties de la lettre sur le modèle agrandi et les nommer.\n**Élèves** : Identifient lieu et date, formule d'appel, corps, formule finale, signature."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "5 min",
+        "description": "**Enseignant** : Construit avec les élèves un aide-mémoire des parties de la lettre.\n**Élèves** : Recopient l'aide-mémoire."
+      },
+      {
+        "nom": "Production",
+        "duree": "23 min",
+        "description": "**Enseignant** : Consigne : « Écris à un ami du village pour lui raconter la fête de fin d'année de ton école. » Circule et aide.\n**Élèves** : Rédigent au brouillon, se relisent avec l'aide-mémoire, recopient au propre."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Proposer une lettre à trous aux élèves en difficulté.",
+      "prolongement": "Écrire réellement une lettre à un membre de la famille.",
+      "bilan": "Grille : présentation respectée, cohérence, orthographe, ponctuation."
+    }
+  },
+  {
+    "id": "cm1-maths-fractions",
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Mathématiques",
+      "sousDomaine": "Activités numériques",
+      "activite": "Les fractions simples",
+      "classe": "CM1",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°19",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Résoudre des problèmes relatifs aux nombres entiers, décimaux et aux fractions.",
+      "palierDeCompetence": "Utiliser les fractions simples dans des situations de partage.",
+      "objectifApprentissage": "Comprendre et écrire une fraction simple.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de représenter, de lire et d'écrire une fraction simple (1/2, 1/4, 3/4, 2/3) à partir d'un partage.",
+      "contenus": "Numérateur, dénominateur ; lecture et écriture des fractions ; partage d'une unité.",
+      "prerequis": "Division et partages équitables.",
+      "materiel": "Bandes de papier, disques en carton, image d'un pain de 4 parts, ardoises.",
+      "documentation": "Guide de mathématiques CM1."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Problème : « La maman de Khady partage un grand pain en 4 parts égales. Khady en mange une. Quelle part du pain a-t-elle mangée ? »\n**Élèves** : Émettent des hypothèses : « la moitié », « un quart »."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Fait plier des bandes en 2, puis en 4, colorier des parts et écrire la fraction correspondante ; introduit numérateur et dénominateur.\n**Élèves** : Plient, colorient, écrivent 1/2, 1/4, 3/4 et expliquent."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Formule : « Le dénominateur indique en combien de parts égales on partage l'unité ; le numérateur indique combien de parts on prend. »\n**Élèves** : Reformulent et lisent des fractions écrites au tableau."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "17 min",
+        "description": "**Enseignant** : Exercice : écrire la fraction coloriée sur des figures ; colorier 2/3 d'une bande ; petit problème de partage d'un champ d'arachides.\n**Élèves** : Font l'exercice individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre le pliage de bandes avec les élèves qui inversent numérateur et dénominateur.",
+      "prolongement": "Partager équitablement un objet à la maison et écrire la fraction obtenue.",
+      "bilan": "Lecture et écriture correctes des fractions ; représentation."
+    }
+  },
+  {
+    "id": "cm1-histoire-lat-dior",
+    "enTete": {
+      "discipline": "Histoire",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Histoire du Sénégal",
+      "activite": "Lat Dior et la résistance à la colonisation",
+      "classe": "CM1",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°17",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Comprendre les grandes étapes de l'histoire du Sénégal et de l'Afrique.",
+      "palierDeCompetence": "Situer et expliquer les faits de la résistance à la pénétration coloniale.",
+      "objectifApprentissage": "Connaître la résistance de Lat Dior Ngoné Latyr Diop.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de présenter Lat Dior, d'expliquer pourquoi il s'est opposé au chemin de fer Dakar–Saint-Louis et de situer sa mort à Dékhelé en 1886.",
+      "contenus": "Le Cayor ; le damel Lat Dior ; le chemin de fer Dakar–Saint-Louis ; la bataille de Dékhelé (26 octobre 1886).",
+      "prerequis": "Notions de colonisation ; localisation de Dakar et de Saint-Louis.",
+      "materiel": "Carte du Sénégal, frise chronologique, image de Lat Dior et de son cheval Malaw.",
+      "documentation": "Manuel d'histoire CM1 ; guide d'ESVS."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Montre l'image de Lat Dior et demande : « Qui connaît ce personnage ? Que savez-vous de lui ? »\n**Élèves** : Disent ce qu'ils savent (héros national, cheval Malaw, avenues et lycées portant son nom)."
+      },
+      {
+        "nom": "Analyse / Étude de documents",
+        "duree": "18 min",
+        "description": "**Enseignant** : Distribue un court texte ; fait situer le Cayor sur la carte entre Dakar et Saint-Louis ; pose les questions : pourquoi les Français voulaient-ils le chemin de fer ? Pourquoi Lat Dior s'y est-il opposé ?\n**Élèves** : Lisent, répondent par groupes : le chemin de fer facilitait la conquête et le commerce de l'arachide ; Lat Dior défendait l'indépendance du Cayor."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "7 min",
+        "description": "**Enseignant** : Élabore le résumé et place la date de 1886 sur la frise chronologique.\n**Élèves** : Recopient le résumé : « Lat Dior, damel du Cayor, s'opposa à la construction du chemin de fer Dakar–Saint-Louis. Il mourut au combat à Dékhelé le 26 octobre 1886. »"
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Questionnaire : qui ? quand ? où ? pourquoi ? ; citer un autre résistant sénégalais.\n**Élèves** : Répondent individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre la frise chronologique et la carte avec les élèves qui confondent lieux et dates.",
+      "prolongement": "Interroger un parent sur un résistant de sa région et en faire un court exposé.",
+      "bilan": "Maîtrise des repères (date, lieu, motif de la résistance)."
+    }
+  },
+  {
+    "id": "cm1-ist-paludisme",
+    "enTete": {
+      "discipline": "Initiation Scientifique et Technologique (IST)",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Éducation à la santé",
+      "activite": "Le paludisme : transmission et prévention",
+      "classe": "CM1",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°11",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter des comportements favorables à sa santé et à celle des autres.",
+      "palierDeCompetence": "Expliquer le mode de transmission de maladies courantes et les moyens de prévention.",
+      "objectifApprentissage": "Connaître le paludisme et ses moyens de prévention.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable d'expliquer comment le paludisme se transmet et de citer au moins trois moyens de prévention.",
+      "contenus": "Moustique anophèle femelle ; signes (fièvre, frissons, maux de tête) ; prévention : moustiquaire imprégnée, suppression des eaux stagnantes, consultation rapide au poste de santé.",
+      "prerequis": "Notions sur les insectes ; hygiène du milieu.",
+      "materiel": "Moustiquaire imprégnée, images du cycle du moustique, affiche du Programme national de lutte contre le paludisme.",
+      "documentation": "Guide d'IST CM1 ; documents du ministère de la Santé."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Raconte : « Pendant l'hivernage, Babacar a eu une forte fièvre. Le médecin du poste de santé a dit qu'il avait le paludisme. »\n**Élèves** : Partagent ce qu'ils savent du paludisme."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "15 min",
+        "description": "**Enseignant** : Montre les images du cycle : le moustique pique une personne malade puis une personne saine ; il pond dans les eaux stagnantes. Fait trouver par groupes les moyens de prévention.\n**Élèves** : Expliquent la transmission ; proposent : dormir sous moustiquaire, vider les eaux stagnantes, aller vite au poste de santé."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Rédige le résumé et montre l'installation correcte d'une moustiquaire.\n**Élèves** : Recopient le résumé ; deux élèves installent la moustiquaire."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "17 min",
+        "description": "**Enseignant** : Questions écrites + vrai/faux (« Le paludisme se transmet en serrant la main » : faux).\n**Élèves** : Répondent individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre le schéma de transmission avec des images à ordonner.",
+      "prolongement": "Repérer les eaux stagnantes autour de la maison et proposer une action avec la famille.",
+      "bilan": "Nombre de moyens de prévention cités correctement ; explication de la transmission."
+    }
+  },
+  {
+    "id": "cm1-anglais-family",
+    "enTete": {
+      "discipline": "Anglais",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Oral communication",
+      "activite": "My family",
+      "classe": "CM1",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°8",
+      "langue": "en"
+    },
+    "elements": {
+      "competenceDeBase": "Communicate orally in simple everyday situations.",
+      "palierDeCompetence": "Talk about oneself and one's family.",
+      "objectifApprentissage": "Introduce the members of one's family.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de présenter au moins quatre membres de sa famille en anglais (This is my father. His name is…).",
+      "contenus": "Vocabulary: father, mother, brother, sister, grandfather, grandmother ; structures: This is my… / His name is… / Her name is…",
+      "prerequis": "Greetings ; « My name is… ».",
+      "materiel": "Family tree poster, flashcards, photos brought by pupils.",
+      "documentation": "English teacher's guide – elementary."
+    },
+    "deroulement": [
+      {
+        "nom": "Warm-up / Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Greets the class and asks « What's your name? How are you? ». Shows a family tree of Moussa's family.\n**Élèves** : Answer the greetings and look at the family tree."
+      },
+      {
+        "nom": "Presentation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Introduces each word with flashcards and the structure « This is my father. His name is Ibrahima. » Uses choral and individual repetition.\n**Élèves** : Repeat the words and structures, point to the correct flashcard."
+      },
+      {
+        "nom": "Practice",
+        "duree": "15 min",
+        "description": "**Enseignant** : Organises pair work: each pupil presents his or her family drawing to a partner. Moves around to correct pronunciation.\n**Élèves** : Present their family in pairs, then some pupils present to the class."
+      },
+      {
+        "nom": "Evaluation",
+        "duree": "10 min",
+        "description": "**Enseignant** : Matching exercise (words ↔ pictures) and completing three sentences (This is my … . Her name is …).\n**Élèves** : Do the exercise individually; whole-class correction."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Re-use the flashcards in small groups for pupils who mix up his/her.",
+      "prolongement": "Draw your family tree at home and label it in English.",
+      "bilan": "Number of pupils able to present four family members correctly."
+    }
+  },
+  {
+    "id": "cm2-francais-complements-circonstanciels",
+    "enTete": {
+      "discipline": "Français",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Grammaire",
+      "activite": "Les compléments circonstanciels de lieu, de temps et de manière",
+      "classe": "CM2",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°10",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Produire des textes variés en respectant les règles de fonctionnement de la langue.",
+      "palierDeCompetence": "Identifier les fonctions des groupes de mots dans la phrase.",
+      "objectifApprentissage": "Reconnaître les compléments circonstanciels de lieu, de temps et de manière.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable d'identifier les compléments circonstanciels de lieu, de temps et de manière dans une phrase et d'en employer dans une phrase de sa composition.",
+      "contenus": "CC de lieu (où ?), de temps (quand ?), de manière (comment ?) ; mobilité et suppression du complément.",
+      "prerequis": "Sujet, verbe, complément d'objet direct.",
+      "materiel": "Texte au tableau, étiquettes, ardoises.",
+      "documentation": "Manuel de français CM2 ; guide de grammaire."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Écrit : « Hier soir, les pêcheurs de Kayar sont rentrés au port lentement. »\n**Élèves** : Lisent la phrase, identifient le sujet et le verbe."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Fait poser les questions où ? quand ? comment ? ; fait déplacer puis supprimer les groupes trouvés pour constater qu'ils sont mobiles et facultatifs.\n**Élèves** : Trouvent « hier soir » (temps), « au port » (lieu), « lentement » (manière) ; manipulent les étiquettes."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Formule la règle avec les élèves et la fait recopier.\n**Élèves** : Énoncent : « Les CC précisent les circonstances de l'action ; on peut souvent les déplacer ou les supprimer. »"
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "17 min",
+        "description": "**Enseignant** : Exercice : souligner et nommer les CC dans cinq phrases ; écrire une phrase avec un CC de chaque sorte.\n**Élèves** : Font l'exercice ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Utiliser un tableau des questions où/quand/comment en petit groupe.",
+      "prolongement": "Écrire cinq phrases sur sa journée en utilisant des CC variés.",
+      "bilan": "Taux de réussite à l'identification et à l'emploi."
+    }
+  },
+  {
+    "id": "cm2-maths-aire-rectangle",
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Mathématiques",
+      "sousDomaine": "Activités géométriques",
+      "activite": "L'aire du rectangle",
+      "classe": "CM2",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°20",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Résoudre des problèmes relatifs aux grandeurs et mesures et à la géométrie.",
+      "palierDeCompetence": "Calculer le périmètre et l'aire des figures usuelles.",
+      "objectifApprentissage": "Calculer l'aire d'un rectangle.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable d'appliquer la formule A = L × l pour calculer l'aire d'un rectangle et de l'exprimer dans l'unité qui convient.",
+      "contenus": "Notion d'aire ; unité m², cm² ; formule A = L × l ; différence aire / périmètre.",
+      "prerequis": "Périmètre du rectangle ; multiplication ; unités de longueur.",
+      "materiel": "Papier quadrillé, carrés de 1 cm², mètre ruban, plan du jardin scolaire.",
+      "documentation": "Guide de mathématiques CM2."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Problème : « Le directeur veut couvrir de gazon un jardin rectangulaire de 8 m sur 5 m. Combien de m² de gazon faut-il acheter ? »\n**Élèves** : Reformulent ; certains proposent le périmètre (26 m) : l'enseignant note les propositions."
+      },
+      {
+        "nom": "Analyse / Manipulation",
+        "duree": "15 min",
+        "description": "**Enseignant** : Fait paver des rectangles avec des carrés de 1 cm² sur papier quadrillé et compter ; fait chercher un moyen plus rapide que compter un à un.\n**Élèves** : Comptent les carreaux, constatent : nombre de lignes × nombre de colonnes."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Institutionnalise : A = L × l ; insiste sur l'unité (m², cm²) et la différence avec le périmètre.\n**Élèves** : Recopient la formule ; résolvent le problème de départ : 8 × 5 = 40 m²."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "17 min",
+        "description": "**Enseignant** : Exercices : aire d'un champ de 120 m sur 45 m ; aire d'une feuille ; un problème mêlant aire et prix du m² en FCFA.\n**Élèves** : Résolvent individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Reprendre le pavage concret avec les élèves qui confondent aire et périmètre.",
+      "prolongement": "Mesurer la chambre à la maison et calculer son aire.",
+      "bilan": "Formule bien appliquée ; unité correcte ; distinction aire/périmètre."
+    }
+  },
+  {
+    "id": "cm2-maths-regle-de-trois",
+    "enTete": {
+      "discipline": "Mathématiques",
+      "domaine": "Mathématiques",
+      "sousDomaine": "Résolution de problèmes",
+      "activite": "La proportionnalité : la règle de trois",
+      "classe": "CM2",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°22",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Résoudre des problèmes relatifs aux nombres et à la gestion de données.",
+      "palierDeCompetence": "Résoudre des problèmes de proportionnalité.",
+      "objectifApprentissage": "Utiliser la règle de trois pour résoudre un problème de proportionnalité.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de résoudre un problème de proportionnalité en passant par l'unité (règle de trois).",
+      "contenus": "Grandeurs proportionnelles ; passage par l'unité ; tableau de proportionnalité.",
+      "prerequis": "Multiplication et division ; tableau de nombres.",
+      "materiel": "Étiquettes de prix, tableau de proportionnalité au tableau, ardoises.",
+      "documentation": "Guide de mathématiques CM2."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Problème : « 3 kg de riz coûtent 1 200 F à la boutique. Combien coûtent 5 kg ? »\n**Élèves** : Cherchent par groupes, proposent des démarches."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "15 min",
+        "description": "**Enseignant** : Fait présenter les démarches ; met en valeur le passage par l'unité : prix de 1 kg = 1 200 ÷ 3 = 400 F ; puis 5 kg = 400 × 5 = 2 000 F. Construit le tableau de proportionnalité.\n**Élèves** : Présentent et comparent les démarches ; complètent le tableau."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Formule la méthode : 1) chercher la valeur pour une unité ; 2) multiplier par le nombre d'unités demandées.\n**Élèves** : Recopient la méthode et un exemple."
+      },
+      {
+        "nom": "Évaluation / Consolidation",
+        "duree": "17 min",
+        "description": "**Enseignant** : Deux problèmes : prix de 7 cahiers si 4 coûtent 1 000 F ; quantité de mil pour 9 personnes si 6 en consomment 3 kg.\n**Élèves** : Résolvent individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Utiliser le tableau de proportionnalité avec des nombres simples pour les élèves en difficulté.",
+      "prolongement": "Relever les prix au marché et résoudre un problème de règle de trois avec la famille.",
+      "bilan": "Démarche par l'unité maîtrisée ; exactitude des calculs."
+    }
+  },
+  {
+    "id": "cm2-geographie-regions-senegal",
+    "enTete": {
+      "discipline": "Géographie",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Géographie du Sénégal",
+      "activite": "Les régions administratives du Sénégal",
+      "classe": "CM2",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°7",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Se repérer dans l'espace et comprendre l'organisation de son pays.",
+      "palierDeCompetence": "Connaître l'organisation administrative du Sénégal.",
+      "objectifApprentissage": "Connaître et localiser les régions du Sénégal.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de nommer les 14 régions du Sénégal et d'en localiser au moins dix sur une carte muette.",
+      "contenus": "Les 14 régions : Dakar, Thiès, Diourbel, Fatick, Kaolack, Kaffrine, Louga, Saint-Louis, Matam, Tambacounda, Kédougou, Kolda, Sédhiou, Ziguinchor ; chefs-lieux ; organisation administrative.",
+      "prerequis": "Points cardinaux ; lecture de carte.",
+      "materiel": "Carte administrative du Sénégal, cartes muettes, crayons de couleur.",
+      "documentation": "Atlas du Sénégal ; manuel de géographie CM2."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Demande à chaque élève de dire dans quelle région il est né ou d'où vient sa famille ; note les réponses.\n**Élèves** : Citent leur région d'origine (Thiès, Kaolack, Ziguinchor…)."
+      },
+      {
+        "nom": "Analyse / Lecture de carte",
+        "duree": "15 min",
+        "description": "**Enseignant** : Affiche la carte ; fait compter les régions, repérer la plus petite (Dakar) et les plus grandes (Tambacounda, Matam), les régions frontalières de la Gambie et de la Mauritanie.\n**Élèves** : Observent la carte, comptent 14 régions et répondent aux questions par groupes."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Rédige le résumé et fait réciter les régions par zone (Nord, Centre, Sud, Est, Ouest).\n**Élèves** : Recopient le résumé et mémorisent les régions par zone."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "17 min",
+        "description": "**Enseignant** : Carte muette : placer au moins dix régions et colorier sa région.\n**Élèves** : Complètent la carte ; correction avec la carte murale."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Jeu de cartes-régions à placer sur un puzzle du Sénégal pour les élèves en difficulté.",
+      "prolongement": "Chercher le chef-lieu et une activité économique de sa région d'origine.",
+      "bilan": "Nombre de régions bien placées (objectif ≥ 10/14)."
+    }
+  },
+  {
+    "id": "cm2-ist-circuit-electrique",
+    "enTete": {
+      "discipline": "Initiation Scientifique et Technologique (IST)",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Sciences physiques",
+      "activite": "Le circuit électrique simple",
+      "classe": "CM2",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°24",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter une démarche scientifique pour comprendre et utiliser des objets techniques.",
+      "palierDeCompetence": "Réaliser et expliquer des montages électriques simples.",
+      "objectifApprentissage": "Réaliser un circuit électrique simple.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de réaliser un circuit simple (pile, fils, interrupteur, ampoule), d'expliquer pourquoi l'ampoule s'allume et de citer deux règles de sécurité.",
+      "contenus": "Circuit fermé / ouvert ; conducteurs et isolants ; rôle de l'interrupteur ; dangers du courant du secteur.",
+      "prerequis": "Connaître les objets électriques de la maison.",
+      "materiel": "Piles de 4,5 V, petites ampoules, fils, interrupteurs, objets à tester (clou, crayon, plastique, pièce).",
+      "documentation": "Guide d'IST CM2."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Pose le défi : « Avec une pile, deux fils et une ampoule, allumez l'ampoule. »\n**Élèves** : Font des hypothèses et dessinent leur montage."
+      },
+      {
+        "nom": "Analyse / Expérimentation",
+        "duree": "18 min",
+        "description": "**Enseignant** : Distribue le matériel par groupes ; fait tester les montages, puis ajouter un interrupteur ; fait tester quels objets laissent passer le courant.\n**Élèves** : Réalisent les montages, notent les résultats dans un tableau : conducteurs (clou, pièce), isolants (plastique, bois)."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Conduit la conclusion : « L'ampoule s'allume quand le circuit est fermé. L'interrupteur ouvre ou ferme le circuit. » Rappelle les règles de sécurité avec le courant de la SENELEC.\n**Élèves** : Formulent la conclusion et recopient le schéma normalisé."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "14 min",
+        "description": "**Enseignant** : Schémas à analyser : dans quels cas l'ampoule s'allume-t-elle ? Citer deux règles de sécurité.\n**Élèves** : Répondent individuellement ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Refaire le montage pas à pas avec les élèves dont l'ampoule ne s'allume pas.",
+      "prolongement": "Fabriquer une lampe de poche avec une boîte de conserve recyclée.",
+      "bilan": "Montage réussi ; vocabulaire (ouvert/fermé, conducteur/isolant) ; règles de sécurité."
+    }
+  },
+  {
+    "id": "cm2-civique-symboles-republique",
+    "enTete": {
+      "discipline": "Vivre ensemble / Éducation civique",
+      "domaine": "Éducation à la Science et à la Vie Sociale (ESVS)",
+      "sousDomaine": "Éducation à la citoyenneté",
+      "activite": "Les symboles de la République du Sénégal",
+      "classe": "CM2",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°4",
+      "langue": "fr"
+    },
+    "elements": {
+      "competenceDeBase": "Adopter des comportements civiques et citoyens.",
+      "palierDeCompetence": "Connaître et respecter les institutions et symboles de la République.",
+      "objectifApprentissage": "Connaître les symboles de la République du Sénégal.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de décrire le drapeau, de citer la devise et le titre de l'hymne national, et d'expliquer l'attitude à adopter lors de la levée des couleurs.",
+      "contenus": "Drapeau vert-or-rouge à trois bandes verticales avec une étoile verte ; devise « Un Peuple – Un But – Une Foi » ; hymne national « Pincez tous vos koras, frappez les balafons » ; armoiries ; respect des symboles.",
+      "prerequis": "Notion de pays et de nation.",
+      "materiel": "Drapeau du Sénégal, image des armoiries, enregistrement de l'hymne national.",
+      "documentation": "Manuel d'éducation civique CM2 ; Constitution du Sénégal (article 1er)."
+    },
+    "deroulement": [
+      {
+        "nom": "Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Rappelle la cérémonie de montée des couleurs du lundi et demande : « Que fait-on ce jour-là ? Pourquoi ? »\n**Élèves** : Décrivent la cérémonie : on se met au garde-à-vous, on chante l'hymne."
+      },
+      {
+        "nom": "Analyse / Échanges",
+        "duree": "15 min",
+        "description": "**Enseignant** : Montre le drapeau, fait décrire couleurs et étoile ; écrit la devise ; fait écouter l'hymne ; présente les armoiries. Fait réfléchir sur le sens de la devise.\n**Élèves** : Décrivent, répondent et discutent par groupes du sens de « Un Peuple – Un But – Une Foi »."
+      },
+      {
+        "nom": "Synthèse",
+        "duree": "8 min",
+        "description": "**Enseignant** : Rédige le résumé sur les symboles et l'attitude de respect.\n**Élèves** : Recopient le résumé et dessinent le drapeau."
+      },
+      {
+        "nom": "Évaluation",
+        "duree": "17 min",
+        "description": "**Enseignant** : Questionnaire et dessin du drapeau avec les couleurs dans le bon ordre.\n**Élèves** : Répondent ; correction collective."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Revoir avec un drapeau en papier l'ordre des couleurs.",
+      "prolongement": "Apprendre la première strophe de l'hymne national avec l'aide de la famille.",
+      "bilan": "Connaissance des symboles ; attitude pendant la levée des couleurs suivante."
+    }
+  },
+  {
+    "id": "cm2-arabe-al-fil-al-madi",
+    "enTete": {
+      "discipline": "Arabe",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "القواعد",
+      "activite": "الفعل الماضي",
+      "classe": "CM2",
+      "duree": "45 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°12",
+      "langue": "ar"
+    },
+    "elements": {
+      "competenceDeBase": "يستعمل التلميذ قواعد اللغة العربية في التعبير الشفهي والكتابي.",
+      "palierDeCompetence": "يتعرف التلميذ على أقسام الفعل ويستعملها في جمل صحيحة.",
+      "objectifApprentissage": "التعرف على الفعل الماضي وتصريفه مع الضمائر.",
+      "objectifSeance": "في نهاية الحصة يكون التلميذ قادراً على استخراج الفعل الماضي من نص قصير وتصريفه مع ضمائر المتكلم والمخاطب والغائب.",
+      "contenus": "تعريف الفعل الماضي؛ علامته؛ تصريفه: كتبتُ، كتبتَ، كتبتِ، كتبَ، كتبتْ، كتبنا، كتبوا.",
+      "prerequis": "معرفة الاسم والفعل والحرف؛ الضمائر المنفصلة.",
+      "materiel": "نص قصير على السبورة، بطاقات الضمائر، الألواح.",
+      "documentation": "كتاب اللغة العربية للسنة السادسة؛ دليل المعلم."
+    },
+    "deroulement": [
+      {
+        "nom": "التمهيد",
+        "duree": "5 د",
+        "description": "**المعلم** : يكتب نصاً قصيراً: «ذهبَ عمرُ إلى المسجدِ يومَ الجمعةِ، وصلّى مع أبيه، ثم رجعَ إلى البيتِ.» ويسأل: متى وقعت هذه الأحداث؟\n**التلاميذ** : يقرؤون النص ويجيبون: وقعت في الزمن الماضي."
+      },
+      {
+        "nom": "العرض والتحليل",
+        "duree": "15 د",
+        "description": "**المعلم** : يطلب استخراج الأفعال (ذهب، صلّى، رجع) ويبين أنها تدل على حدث وقع وانتهى؛ يصرّف الفعل «كتب» مع الضمائر على السبورة.\n**التلاميذ** : يستخرجون الأفعال ويشاركون في التصريف ويلاحظون تغير آخر الفعل."
+      },
+      {
+        "nom": "الاستنتاج",
+        "duree": "8 د",
+        "description": "**المعلم** : يصوغ القاعدة: الفعل الماضي هو ما دلّ على حدث وقع في الزمن الماضي، ويقبل تاء الفاعل وتاء التأنيث الساكنة.\n**التلاميذ** : يرددون القاعدة ويكتبونها في كراساتهم."
+      },
+      {
+        "nom": "التقويم",
+        "duree": "17 د",
+        "description": "**المعلم** : تمرين: استخرج الأفعال الماضية من جمل؛ صرّف الفعل «لعب» مع: أنا، أنتَ، هي، نحن، هم.\n**التلاميذ** : ينجزون التمرين فردياً ثم يتم التصحيح الجماعي."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "تمارين إضافية بالبطاقات مع مجموعة صغيرة من التلاميذ المتعثرين.",
+      "prolongement": "كتابة خمس جمل عن يوم العطلة باستعمال أفعال ماضية.",
+      "bilan": "نسبة التلاميذ الذين يصرّفون الفعل تصريفاً صحيحاً."
+    }
+  },
+  {
+    "id": "ce2-anglais-greetings",
+    "enTete": {
+      "discipline": "Anglais",
+      "domaine": "Langue et Communication",
+      "sousDomaine": "Oral communication",
+      "activite": "Greetings and introductions",
+      "classe": "CE2",
+      "duree": "40 minutes",
+      "effectif": "50 élèves",
+      "semaine": "Semaine N°2",
+      "langue": "en"
+    },
+    "elements": {
+      "competenceDeBase": "Communicate orally in simple everyday situations.",
+      "palierDeCompetence": "Greet people and introduce oneself.",
+      "objectifApprentissage": "Greet and introduce oneself in English.",
+      "objectifSeance": "À la fin de la séance, l'élève doit être capable de saluer selon le moment de la journée et de se présenter en anglais (Good morning. My name is… I am … years old.).",
+      "contenus": "Hello / Good morning / Good afternoon / Goodbye ; What's your name? My name is… ; How old are you? I am…",
+      "prerequis": "Salutations en français et en langue nationale.",
+      "materiel": "Puppets, flashcards (sun rising / sun high / moon), name tags.",
+      "documentation": "English teacher's guide – elementary."
+    },
+    "deroulement": [
+      {
+        "nom": "Warm-up / Mise en situation",
+        "duree": "5 min",
+        "description": "**Enseignant** : Asks in French how people greet each other in the morning in Wolof or Pulaar, then says « In English, we say: Good morning! »\n**Élèves** : Give greetings in national languages, then repeat « Good morning »."
+      },
+      {
+        "nom": "Presentation",
+        "duree": "12 min",
+        "description": "**Enseignant** : Uses two puppets (Awa and Tom) to model a short dialogue; introduces the structures with flashcards.\n**Élèves** : Listen, repeat in chorus, then in small groups and individually."
+      },
+      {
+        "nom": "Practice",
+        "duree": "15 min",
+        "description": "**Enseignant** : Pair work: pupils greet each other and introduce themselves with name tags; teacher corrects pronunciation.\n**Élèves** : Act out the dialogue in pairs, then in front of the class."
+      },
+      {
+        "nom": "Evaluation",
+        "duree": "8 min",
+        "description": "**Enseignant** : Shows a flashcard (morning/afternoon/night) and calls pupils to greet accordingly and introduce themselves.\n**Élèves** : Respond individually with the right greeting and introduction."
+      }
+    ],
+    "sectionsFinales": {
+      "remediation": "Short drills with puppets for pupils who mix up morning and afternoon.",
+      "prolongement": "Greet your family in English tomorrow morning.",
+      "bilan": "Number of pupils able to greet and introduce themselves without help."
+    }
+  }
+]

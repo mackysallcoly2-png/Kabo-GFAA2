@@ -1,141 +1,153 @@
-import { useEffect, useMemo, useState } from 'react'
-import type { FichePedagogique } from './fiches'
-import { ficheEnTexte, fichesDatabase, identifiant, rechercherFiches } from './fiches'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { fichesDatabase, ficheVide, type FichePedagogique } from './fiches'
+import { enregistrerFiche, lireMesFiches, supprimerFiche } from './stockage'
+import { FicheVue } from './composants/FicheVue'
+import { FicheEditeur } from './composants/FicheEditeur'
+import { Generateur } from './composants/Generateur'
+import { ListeFiches } from './composants/ListeFiches'
+import { lireRoute, type Route } from './routes'
 
-/** Rend les segments **texte** en gras et les retours à la ligne en paragraphes. */
-function TexteRiche({ texte }: { texte: string }) {
-  return (
-    <>
-      {texte.split('\n').map((ligne, i) => (
-        <p key={i}>
-          {ligne.split('**').map((morceau, j) => (j % 2 === 1 ? <strong key={j}>{morceau}</strong> : morceau))}
-        </p>
-      ))}
-    </>
-  )
+const aller = (chemin: string) => {
+  window.location.hash = chemin
+  window.scrollTo(0, 0)
 }
-
-function lireHash(): string | null {
-  const m = window.location.hash.match(/^#\/fiche\/(.+)$/)
-  return m ? decodeURIComponent(m[1]) : null
-}
-
-function FicheVue({ fiche, onRetour }: { fiche: FichePedagogique; onRetour: () => void }) {
-  const [copie, setCopie] = useState(false)
-  const { enTete: e, elements: el, deroulement, sectionsFinales: sf } = fiche
-
-  const copier = async () => {
-    try {
-      await navigator.clipboard.writeText(ficheEnTexte(fiche))
-      setCopie(true)
-      setTimeout(() => setCopie(false), 2000)
-    } catch {
-      setCopie(false)
-    }
-  }
-
-  return (
-    <article className="fiche">
-      <div className="actions no-print">
-        <button className="secondaire" onClick={onRetour}>← Retour</button>
-        <div className="actions-droite">
-          <button className="secondaire" onClick={copier}>{copie ? '✓ Copiée' : 'Copier le texte'}</button>
-          <button onClick={() => window.print()}>Imprimer / PDF</button>
-        </div>
-      </div>
-
-      <header className="fiche-titre">
-        <p className="surtitre">Fiche pédagogique</p>
-        <h2>{el.objectifApprentissage}</h2>
-      </header>
-
-      <section>
-        <h3>En-tête</h3>
-        <dl className="entete">
-          <div><dt>Discipline</dt><dd>{e.discipline}</dd></div>
-          <div><dt>Domaine</dt><dd>{e.domaine}</dd></div>
-          {e.sousDomaine && <div><dt>Sous-domaine</dt><dd>{e.sousDomaine}</dd></div>}
-          <div><dt>Classe</dt><dd>{e.classe}</dd></div>
-          <div><dt>Durée</dt><dd>{e.duree}</dd></div>
-          <div><dt>Effectif</dt><dd>{e.effectif}</dd></div>
-          <div><dt>Semaine/Séance</dt><dd>{e.semaine}</dd></div>
-        </dl>
-      </section>
-
-      <section>
-        <h3>Éléments pédagogiques</h3>
-        <ol className="elements">
-          <li><strong>Compétence de base (CB) :</strong> {el.competenceDeBase}</li>
-          <li><strong>Palier de compétence :</strong> {el.palierDeCompetence}</li>
-          <li><strong>Objectif d'apprentissage (OA) :</strong> {el.objectifApprentissage}</li>
-          <li><strong>Objectif de séance (OS) :</strong> {el.objectifSeance}</li>
-          <li><strong>Prérequis :</strong> {el.prerequis}</li>
-          <li>
-            <strong>Moyens :</strong>
-            <ul>
-              <li>Matériel : {el.materiel}</li>
-              <li>Documentation : {el.documentation}</li>
-            </ul>
-          </li>
-        </ol>
-      </section>
-
-      <section>
-        <h3>Déroulement</h3>
-        <div className="table-defilante">
-          <table>
-            <thead>
-              <tr><th>Phase</th><th>Durée</th><th>Activités : rôle de l'enseignant / rôle de l'élève</th></tr>
-            </thead>
-            <tbody>
-              {deroulement.map((p, i) => (
-                <tr key={i}>
-                  <td className="phase">{p.nom}</td>
-                  <td className="duree">{p.duree}</td>
-                  <td><TexteRiche texte={p.description} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
-        <h3>Sections finales</h3>
-        <ul className="finales">
-          <li><strong>Remédiation :</strong> {sf.remediation}</li>
-          <li><strong>Prolongement/Devoir :</strong> {sf.prolongement}</li>
-          <li><strong>Bilan/Observations :</strong> {sf.bilan}</li>
-        </ul>
-      </section>
-    </article>
-  )
-}
+const cheminFiche = (f: FichePedagogique) => `#/fiche/${encodeURIComponent(f.id ?? '')}`
 
 export default function App() {
-  const [discipline, setDiscipline] = useState('')
-  const [classe, setClasse] = useState('')
-  const [theme, setTheme] = useState('')
-  const [ficheId, setFicheId] = useState<string | null>(lireHash())
+  const [route, setRoute] = useState<Route>(() => lireRoute(window.location.hash))
+  const [mesFiches, setMesFiches] = useState<FichePedagogique[]>(() => lireMesFiches())
+  const [message, setMessage] = useState('')
+  const [erreurEnregistrement, setErreurEnregistrement] = useState('')
 
   useEffect(() => {
-    const surChangement = () => setFicheId(lireHash())
+    const surChangement = () => {
+      setRoute(lireRoute(window.location.hash))
+      setMessage('')
+      setErreurEnregistrement('')
+    }
+    // Une autre fenêtre de l'application a modifié « Mes fiches ».
+    const surStockage = () => setMesFiches(lireMesFiches())
     window.addEventListener('hashchange', surChangement)
-    return () => window.removeEventListener('hashchange', surChangement)
+    window.addEventListener('storage', surStockage)
+    return () => {
+      window.removeEventListener('hashchange', surChangement)
+      window.removeEventListener('storage', surStockage)
+    }
   }, [])
 
-  const disciplines = useMemo(() => [...new Set(fichesDatabase.map((f) => f.enTete.discipline))], [])
-  const classes = useMemo(() => [...new Set(fichesDatabase.map((f) => f.enTete.classe))], [])
-  const resultats = rechercherFiches(discipline, classe, theme)
-  const ficheOuverte = ficheId ? fichesDatabase.find((f) => identifiant(f) === ficheId) : undefined
+  const enregistrer = useCallback((f: FichePedagogique, messageApres: string): boolean => {
+    const sauvee = enregistrerFiche(f)
+    if (!sauvee) {
+      setErreurEnregistrement("Impossible d'enregistrer sur cet appareil (stockage plein ou désactivé). Téléchargez la fiche en Word pour la conserver.")
+      return false
+    }
+    setMesFiches(lireMesFiches())
+    aller(cheminFiche(sauvee))
+    // Le message est posé après le changement de page (qui efface les messages).
+    setTimeout(() => setMessage(messageApres), 0)
+    return true
+  }, [])
 
-  const ouvrir = (f: FichePedagogique) => {
-    window.location.hash = `#/fiche/${encodeURIComponent(identifiant(f))}`
-    window.scrollTo(0, 0)
+  const trouver = (id: string) => mesFiches.find((f) => f.id === id) ?? fichesDatabase.find((f) => f.id === id)
+
+  let contenu: ReactNode
+  switch (route.page) {
+    case 'bibliotheque':
+      contenu = (
+        <ListeFiches
+          titre="Bibliothèque de fiches"
+          entete={<p className="aide">{fichesDatabase.length} fiches prêtes à l'emploi, du CI au CM2 (et quelques fiches du moyen). Utilisables sans connexion à l'IA.</p>}
+          fiches={fichesDatabase}
+          onOuvrir={(f) => aller(cheminFiche(f))}
+          vide={<p className="vide">La bibliothèque est vide.</p>}
+        />
+      )
+      break
+    case 'mes-fiches':
+      contenu = (
+        <ListeFiches
+          titre="Mes fiches"
+          entete={
+            <p className="aide">
+              Fiches générées, adaptées ou rédigées par vous. Elles sont conservées dans ce navigateur, sur cet appareil :
+              téléchargez-les en Word pour les garder ailleurs.
+            </p>
+          }
+          fiches={mesFiches}
+          onOuvrir={(f) => aller(cheminFiche(f))}
+          vide={
+            <div className="vide">
+              <p>Vous n'avez pas encore de fiche enregistrée.</p>
+              <p><a href="#/">Générer une fiche</a> · <a href="#/bibliotheque">Parcourir la bibliothèque</a> · <a href="#/nouvelle">Rédiger une fiche vierge</a></p>
+            </div>
+          }
+        />
+      )
+      break
+    case 'nouvelle':
+      contenu = (
+        <FicheEditeur
+          initiale={ficheVide()}
+          onEnregistrer={(f) => enregistrer(f, 'Fiche enregistrée dans « Mes fiches ».')}
+          onAnnuler={() => history.back()}
+          erreur={erreurEnregistrement}
+        />
+      )
+      break
+    case 'fiche': {
+      const fiche = trouver(route.id)
+      if (!fiche) {
+        contenu = (
+          <p className="alerte">
+            Cette fiche n'existe pas ou n'est plus enregistrée sur cet appareil. <a href="#/bibliotheque">Voir la bibliothèque</a>
+          </p>
+        )
+      } else if (route.modifier) {
+        contenu = (
+          <FicheEditeur
+            key={fiche.id}
+            initiale={fiche}
+            onEnregistrer={(f) => enregistrer(f, 'Modifications enregistrées dans « Mes fiches ».')}
+            onAnnuler={() => aller(cheminFiche(fiche))}
+            erreur={erreurEnregistrement}
+          />
+        )
+      } else {
+        const estPerso = fiche.source !== 'base'
+        contenu = (
+          <FicheVue
+            fiche={fiche}
+            message={message || erreurEnregistrement}
+            onRetour={() => aller(estPerso ? '#/mes-fiches' : '#/bibliotheque')}
+            onModifier={() => aller(`${cheminFiche(fiche)}/modifier`)}
+            onSupprimer={
+              estPerso
+                ? () => {
+                    supprimerFiche(fiche.id ?? '')
+                    setMesFiches(lireMesFiches())
+                    aller('#/mes-fiches')
+                  }
+                : undefined
+            }
+          />
+        )
+      }
+      break
+    }
+    default:
+      contenu = (
+        <>
+          {erreurEnregistrement && <p className="alerte">{erreurEnregistrement}</p>}
+          <Generateur
+            onFicheGeneree={(f) => enregistrer(f, 'Fiche générée et enregistrée dans « Mes fiches ». Relisez-la avant utilisation.')}
+            onOuvrir={(f) => aller(cheminFiche(f))}
+            onNouvelleVierge={() => aller('#/nouvelle')}
+          />
+        </>
+      )
   }
-  const retour = () => {
-    window.location.hash = ''
-  }
+
+  const onglet = route.page === 'fiche' ? (trouver(route.id)?.source === 'base' ? 'bibliotheque' : 'mes-fiches') : route.page
 
   return (
     <div className="page">
@@ -143,71 +155,21 @@ export default function App() {
         <div className="drapeau" aria-hidden="true"><span /><span /><span /></div>
         <div>
           <h1>Kabo GFAA</h1>
-          <p>Agent pédagogique sénégalais · Générateur de fiches</p>
+          <p>Générateur de fiches pédagogiques · Élémentaire CEB · Sénégal</p>
         </div>
       </header>
 
-      <main>
-        {ficheOuverte ? (
-          <FicheVue fiche={ficheOuverte} onRetour={retour} />
-        ) : (
-          <>
-            {ficheId && <p className="alerte">Cette fiche n'existe pas ou a été retirée.</p>}
-            <form className="recherche" onSubmit={(ev) => ev.preventDefault()}>
-              <h2>Nouvelle fiche</h2>
-              <div className="champs">
-                <label>
-                  Discipline
-                  <input list="liste-disciplines" value={discipline} onChange={(ev) => setDiscipline(ev.target.value)} placeholder="ex. : Mathématiques" />
-                  <datalist id="liste-disciplines">{disciplines.map((d) => <option key={d} value={d} />)}</datalist>
-                </label>
-                <label>
-                  Classe
-                  <input list="liste-classes" value={classe} onChange={(ev) => setClasse(ev.target.value)} placeholder="ex. : 4ème" />
-                  <datalist id="liste-classes">{classes.map((c) => <option key={c} value={c} />)}</datalist>
-                </label>
-                <label className="large">
-                  Thème
-                  <input value={theme} onChange={(ev) => setTheme(ev.target.value)} placeholder="ex. : Pythagore" />
-                </label>
-              </div>
-              {(discipline || classe || theme) && (
-                <button type="button" className="lien" onClick={() => { setDiscipline(''); setClasse(''); setTheme('') }}>
-                  Effacer les critères
-                </button>
-              )}
-            </form>
+      <nav className="onglets no-print" aria-label="Navigation principale">
+        <a href="#/" aria-current={onglet === 'generer' || onglet === 'nouvelle' ? 'page' : undefined}>Générer</a>
+        <a href="#/bibliotheque" aria-current={onglet === 'bibliotheque' ? 'page' : undefined}>Bibliothèque</a>
+        <a href="#/mes-fiches" aria-current={onglet === 'mes-fiches' ? 'page' : undefined}>
+          Mes fiches{mesFiches.length > 0 && <span className="compteur">{mesFiches.length}</span>}
+        </a>
+      </nav>
 
-            <section className="resultats">
-              <h2>
-                {resultats.length === 0
-                  ? 'Aucune fiche trouvée'
-                  : `${resultats.length} fiche${resultats.length > 1 ? 's' : ''} disponible${resultats.length > 1 ? 's' : ''}`}
-              </h2>
-              {resultats.length === 0 && (
-                <p className="vide">Aucune fiche ne correspond à ces critères. Essayez un autre mot du thème ou effacez un critère.</p>
-              )}
-              <ul className="cartes">
-                {resultats.map((f) => (
-                  <li key={identifiant(f)}>
-                    <button className="carte" onClick={() => ouvrir(f)}>
-                      <span className="etiquettes">
-                        <span className="etiquette">{f.enTete.discipline}</span>
-                        <span className="etiquette claire">{f.enTete.classe}</span>
-                        <span className="etiquette claire">{f.enTete.duree}</span>
-                      </span>
-                      <span className="carte-titre">{f.elements.objectifApprentissage}</span>
-                      <span className="carte-domaine">{f.enTete.domaine} · Semaine {f.enTete.semaine}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </>
-        )}
-      </main>
+      <main>{contenu}</main>
 
-      <footer className="no-print">Kabo GFAA · {fichesDatabase.length} fiches dans la base</footer>
+      <footer className="no-print">Kabo GFAA · {fichesDatabase.length} fiches dans la bibliothèque · {mesFiches.length} dans Mes fiches</footer>
     </div>
   )
 }
