@@ -1,0 +1,12 @@
+{
+  "name": "Kabo GFAA – Fiches pédagogiques CEB",
+  "short_name": "Kabo GFAA",
+  "description": "Générateur et bibliothèque de fiches pédagogiques APC pour l'élémentaire (CEB, Sénégal), utilisable hors connexion.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#00843d",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
