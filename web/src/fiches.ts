@@ -242,6 +242,17 @@ export function ficheVide(classe = 'CE1'): FichePedagogique {
   }
 }
 
+/**
+ * Prépare une fiche saisie à la main pour l'enregistrement : retire les phases et exercices vides,
+ * puis vérifie le minimum requis sur ce qui sera réellement enregistré.
+ * Renvoie null si la discipline, l'objectif d'apprentissage ou toute phase non vide manque.
+ */
+export function preparerEnregistrement(f: FichePedagogique): FichePedagogique | null {
+  const deroulement = f.deroulement.filter((p) => p.nom.trim() || p.description.trim())
+  if (!f.enTete.discipline.trim() || !f.elements.objectifApprentissage.trim() || deroulement.length === 0) return null
+  return { ...f, deroulement, exercices: (f.exercices ?? []).filter((e) => e.enonce.trim()) }
+}
+
 /** Ordre d'affichage : CI → CM2, puis les autres classes. */
 function rangClasse(classe: string): number {
   const i = NIVEAUX.findIndex((n) => normaliserClasse(n) === normaliserClasse(classe))
