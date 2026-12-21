@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { NIVEAUX, disciplinesDuNiveau } from './curriculum'
 import {
-  directionFiche, estFiche, ficheEnTexte, fichesDatabase, ficheVide, normaliserClasse, rechercherFiches, titreFiche, trierFiches,
+  directionFiche, estFiche, ficheEnTexte, fichesDatabase, ficheVide, normaliserClasse, preparerEnregistrement, rechercherFiches, titreFiche, trierFiches,
 } from './fiches'
 
 describe('recherche de fiches', () => {
@@ -101,5 +101,35 @@ describe('mise en forme', () => {
     expect(estFiche(null)).toBe(false)
     expect(estFiche({ enTete: {} })).toBe(false)
     expect(estFiche('fiche')).toBe(false)
+  })
+})
+
+describe('enregistrement d\'une fiche saisie', () => {
+  const remplie = () => {
+    const f = ficheVide('CM1')
+    f.enTete.discipline = 'Mathématiques'
+    f.elements.objectifApprentissage = 'Additionner des fractions'
+    return f
+  }
+
+  it('refuse une fiche dont toutes les phases ont été vidées', () => {
+    const f = remplie()
+    f.deroulement = f.deroulement.map((p) => ({ ...p, nom: '  ', description: '' }))
+    expect(preparerEnregistrement(f)).toBeNull()
+  })
+
+  it('garde les phases remplies et retire les vides', () => {
+    const f = remplie()
+    f.deroulement[1] = { nom: '', duree: '', description: '' }
+    f.exercices = [{ enonce: 'Calcule 1/2 + 1/4' }, { enonce: ' ' }]
+    const r = preparerEnregistrement(f)
+    expect(r?.deroulement).toHaveLength(3)
+    expect(r?.exercices).toHaveLength(1)
+  })
+
+  it('refuse toujours une fiche sans discipline', () => {
+    const f = remplie()
+    f.enTete.discipline = ''
+    expect(preparerEnregistrement(f)).toBeNull()
   })
 })

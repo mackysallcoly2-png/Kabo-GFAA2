@@ -72,18 +72,15 @@ object FichesRepository {
     private fun fichier(): File? = dossier?.let { File(it, FICHIER_MES_FICHES) }
 
     private fun lireMesFiches(): List<FichePedagogique> = try {
-        fichier()?.takeIf { it.exists() }?.readText(Charsets.UTF_8)?.let { FicheJson.lireListe(it) } ?: emptyList()
+        fichier()?.let { EcritureSure.lire(it) }?.let { FicheJson.lireListe(it) } ?: emptyList()
     } catch (e: Exception) {
         emptyList()
     }
 
     private fun sauvegarder(liste: List<FichePedagogique>): Boolean = try {
         val f = fichier() ?: return false
-        // Écriture dans un fichier temporaire puis renommage : pas de fichier à moitié écrit.
-        val tmp = File(f.parentFile, "$FICHIER_MES_FICHES.tmp")
-        tmp.writeText(FicheJson.ecrireListe(liste), Charsets.UTF_8)
-        if (f.exists()) f.delete()
-        tmp.renameTo(f)
+        // L'ancien fichier est gardé tant que le nouveau n'a pas pris sa place (voir EcritureSure).
+        EcritureSure.remplacer(f, FicheJson.ecrireListe(liste))
     } catch (e: Exception) {
         false
     }

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { NIVEAUX } from '../curriculum'
-import type { ElementsPedagogiques, EnTete, FichePedagogique, SectionsFinales } from '../fiches'
+import { preparerEnregistrement, type ElementsPedagogiques, type EnTete, type FichePedagogique, type SectionsFinales } from '../fiches'
 
 interface Props {
   initiale: FichePedagogique
@@ -45,15 +45,13 @@ export function FicheEditeur({ initiale, onEnregistrer, onAnnuler, erreur }: Pro
 
   const soumettre = (ev: FormEvent) => {
     ev.preventDefault()
-    if (!f.enTete.discipline.trim() || !f.elements.objectifApprentissage.trim() || f.deroulement.length === 0) {
+    // Le contrôle porte sur la fiche telle qu'elle sera enregistrée (phases vides retirées).
+    const prete = preparerEnregistrement(f)
+    if (!prete) {
       setManque(true)
       return
     }
-    onEnregistrer({
-      ...f,
-      deroulement: f.deroulement.filter((p) => p.nom.trim() || p.description.trim()),
-      exercices: (f.exercices ?? []).filter((e) => e.enonce.trim()),
-    })
+    onEnregistrer(prete)
   }
 
   return (
